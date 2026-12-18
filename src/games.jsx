@@ -87,7 +87,7 @@ export function SwipeCard({ w, onDone, combo, addFloat, behind }) {
 
 export function SwipeCards() {
   const { t, words, finish, route, go } = useApp();
-  const [deck, setDeck] = useState(() => queue(poolFor(words, route.cat), 10));
+  const [deck, setDeck] = useState(() => (route.ids ? shuffle(words.filter((w) => route.ids.includes(w.id))) : queue(poolFor(words, route.cat), 10)));
   const [i, setI] = useState(0);
   const [note, setNote] = useState(null);
   const [requeued, setRequeued] = useState([]);
@@ -154,9 +154,14 @@ const TILE_COLORS = ['t-orange', 't-sun', 't-teal', 't-plum'];
 
 export function QuizRound({ w, onDone, combo, addFloat, fast }) {
   const { t, lang, accent, words, answer } = useApp();
-  const right = target(w, lang, accent);
-  const pic = useMemo(() => !!w.pic && Math.random() < 0.45, [w.id]);
-  const opts = useMemo(() => shuffle([right].concat(lookalikes(words, w, lang, accent, 3))), [w.id]);
+  // Question type: picture ("¿Qué es esto?"), forward (pick the word in the language being learned)
+  // or reverse (see that word, pick its meaning in your own language).
+  const kind = useMemo(() => { const r = Math.random(); return w.pic && r < 0.35 ? 'pic' : r < 0.7 ? 'fwd' : 'rev'; }, [w.id]);
+  const pic = kind === 'pic';
+  const rev = kind === 'rev';
+  const other = lang === 'en' ? 'es' : 'en';
+  const right = rev ? native(w, lang, accent) : target(w, lang, accent);
+  const opts = useMemo(() => shuffle([right].concat(lookalikes(words, w, rev ? other : lang, accent, 3))), [w.id]);
   const [sel, setSel] = useState(null);
   const [locked, setLocked] = useState(false);
   const lockRef = useRef(null);
@@ -184,6 +189,11 @@ export function QuizRound({ w, onDone, combo, addFloat, fast }) {
         <div className="quiz-q">
           <span className="quiz-pic">{w.pic}</span>
           <h3 className="quiz-title">{lang === 'en' ? t('picQ_en') : t('picQ_es')}</h3>
+        </div>
+      ) : rev ? (
+        <div className="quiz-q">
+          <Flag which={lang === 'en' ? 'en' : 'es'} />
+          <h3 className="quiz-title">{t('quizRev', { w: target(w, lang, accent) })}</h3>
         </div>
       ) : (
         <div className="quiz-q">

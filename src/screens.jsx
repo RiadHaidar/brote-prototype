@@ -121,7 +121,9 @@ export function Goal() {
 /* ---------------- Home ---------------- */
 
 export function Home() {
-  const { t, lang, accent, words, go, goal, today, streak, premium, openPremium } = useApp();
+  const { t, lang, accent, words, allWords, go, goal, today, streak, premium, openPremium } = useApp();
+  const newCat = CATS.find((c) => allWords.some((w) => w.cat === c && w.isNew));
+  const newN = newCat ? allWords.filter((w) => w.cat === newCat && w.isNew).length : 0;
   const danger = words.filter((w) => w.s < 35);
   const due = words.filter((w) => w.s < 60).length;
   return (
@@ -160,6 +162,15 @@ export function Home() {
             <span className="btn small primary" style={{ minHeight: 36 }}>{t('rescueBtn')}</span>
           </button>
         )}
+
+        {newCat ? (
+          <button className="learn-home" onClick={() => go('learn', { cat: newCat })}>
+            <span className="lh-pics">{allWords.filter((w) => w.cat === newCat && w.isNew).slice(0, 3).map((w) => <span key={w.id}>{w.pic || 'Aa'}</span>)}</span>
+            <span className="grow"><b className="fred" style={{ fontSize: 17 }}>{t('homeLearn')}</b><br />
+              <span className="sm muted">{t('homeLearnSub', { n: Math.min(6, newN), c: t('cat_' + newCat) })}</span></span>
+            <span className="btn small teal" style={{ minHeight: 36 }}>{t('learnBtn')}</span>
+          </button>
+        ) : <p className="tiny muted" style={{ fontWeight: 800 }}>✓ {t('allNew')}</p>}
 
         <div className="col" style={{ gap: 8 }}>
           <span className="eyebrow">{t('quickStart')}</span>
@@ -210,7 +221,7 @@ export function Home() {
 /* ---------------- Words: categories + picture grid ---------------- */
 
 export function Words() {
-  const { t, words, go } = useApp();
+  const { t, allWords: words, go } = useApp();
   return (
     <>
       <div className="topbar"><h2 style={{ fontSize: 26 }}>{t('wordsTitle')}</h2></div>
@@ -219,13 +230,15 @@ export function Words() {
         <div className="cat-grid">
           {CATS.map((c) => {
             const list = words.filter((w) => w.cat === c);
-            const avg = Math.round(list.reduce((a, w) => a + w.s, 0) / list.length);
+            const learned = list.filter((w) => !w.isNew);
+            const avg = Math.round(learned.reduce((a, w) => a + w.s, 0) / Math.max(1, learned.length));
+            const nNew = list.length - learned.length;
             return (
               <button key={c} className="cat-card" onClick={() => go('category', { cat: c })}>
                 <span className="cc-pics">{list.filter((w) => w.pic).slice(0, 3).map((w) => <span key={w.id}>{w.pic}</span>)}
                   {!list.some((w) => w.pic) && <span className="cc-text">Aa</span>}</span>
                 <b className="fred">{t('cat_' + c)}</b>
-                <span className="tiny muted" style={{ fontWeight: 700 }}>{t('nWords', { n: list.length })}</span>
+                <span className="tiny muted" style={{ fontWeight: 700 }}>{t('nWords', { n: list.length })}{nNew ? <span className="new-count"> · {t('nNew', { n: nNew })}</span> : null}</span>
                 <StrengthBar s={avg} wide />
               </button>
             );
@@ -238,7 +251,7 @@ export function Words() {
 }
 
 export function Category() {
-  const { t, lang, accent, words, go, route } = useApp();
+  const { t, lang, accent, allWords: words, go, route } = useApp();
   const cat = route.cat || 'home';
   const [q, setQ] = useState('');
   const [searching, setSearching] = useState(false);
@@ -249,6 +262,7 @@ export function Category() {
   const ql = q.trim().toLowerCase();
   const shown = ql ? list.filter((w) => (w.en + ' ' + w.es + ' ' + (w.esB || '')).toLowerCase().includes(ql)) : list;
   const word = open && words.find((w) => w.id === open);
+  const newCount = list.filter((w) => w.isNew).length;
   return (
     <>
       <div className="topbar cat-top">
@@ -269,22 +283,33 @@ export function Category() {
           <span className="tiny muted" style={{ fontWeight: 800 }}>{t('nWords', { n: list.length })}</span>
           <button className="link tiny" onClick={() => setHideTr((h) => !h)}>{hideTr ? t('showTr') : t('hideTr')}</button>
         </div>
+        {newCount > 0 && !ql && (
+          <button className="learn-home" onClick={() => go('learn', { cat })}>
+            <span className="lh-pics">{list.filter((w) => w.isNew).slice(0, 3).map((w) => <span key={w.id}>{w.pic || 'Aa'}</span>)}</span>
+            <span className="grow"><b className="fred" style={{ fontSize: 16 }}>{t('learnNew', { n: Math.min(6, newCount) })}</b><br />
+              <span className="tiny muted" style={{ fontWeight: 700 }}>{t('learnHint')}</span></span>
+            <span className="btn small teal" style={{ minHeight: 36 }}>{t('learnBtn')}</span>
+          </button>
+        )}
         {shown.length === 0 && <p className="muted sm" style={{ textAlign: 'center', padding: 20 }}>{t('noResults', { q })}</p>}
         <div className="pgrid">
           {shown.map((w) => (
-            <button key={w.id} className={`pcard ${w.pic ? '' : 'nopic'}`} onClick={() => setOpen(w.id)}>
+            <button key={w.id} className={`pcard ${w.pic ? '' : 'nopic'} ${w.isNew ? 'isnew' : ''}`} onClick={() => setOpen(w.id)}>
+              {w.isNew && <span className="new-tag">{t('newTag')}</span>}
               <Pic w={w} size={46} />
               <b className="pc-word">{target(w, lang, accent)}</b>
               <span className={`pc-tr ${hideTr ? 'hid' : ''}`}>{native(w, lang, accent)}</span>
-              <StrengthBar s={w.s} />
+              {w.isNew ? <span className="tiny muted" style={{ fontWeight: 800 }}>{t('notLearned')}</span> : <StrengthBar s={w.s} />}
             </button>
           ))}
         </div>
+        {newCount === 0 && <p className="tiny muted" style={{ textAlign: 'center', fontWeight: 800 }}>✓ {t('allLearned')}</p>}
         <button className="btn primary" onClick={() => go('games', { cat })}>{t('practiseCat')}</button>
       </div>
       {menu && (
         <Sheet onClose={() => setMenu(false)}>
           <h3 style={{ fontSize: 20 }}>{t('menuTitle', { c: t('cat_' + cat) })}</h3>
+          {newCount > 0 && <button className="menu-item" onClick={() => go('learn', { cat })}>{t('learnNew', { n: Math.min(6, newCount) })}</button>}
           <button className="menu-item" onClick={() => { setHideTr((h) => !h); setMenu(false); }}>{hideTr ? t('showTr') : t('hideTr')}</button>
           <button className="menu-item" onClick={() => go('game-swipe', { cat })}>{t('g_swipe')}</button>
           <button className="menu-item" onClick={() => go('game-quiz', { cat })}>{t('g_quiz')}</button>
@@ -297,7 +322,7 @@ export function Category() {
 }
 
 export function WordSheet({ w, onClose }) {
-  const { t, lang, accent, speakWord, premium, openPremium, toast } = useApp();
+  const { t, lang, accent, speakWord, premium, openPremium, toast, go } = useApp();
   const lv = levelOf(w.s);
   return (
     <Sheet onClose={onClose}>
@@ -317,6 +342,9 @@ export function WordSheet({ w, onClose }) {
           ✨ {premium ? t('aiVoice') : t('aiVoiceLocked')}
         </button>
       </div>
+      {w.isNew ? (
+        <button className="btn primary" onClick={() => go('learn', { cat: w.cat })}>🌱 {t('learnIt')}</button>
+      ) : (
       <div className="col" style={{ gap: 6 }}>
         <div className="row between">
           <span className="eyebrow">{t('strength')}</span>
@@ -325,6 +353,7 @@ export function WordSheet({ w, onClose }) {
         <StrengthBar s={w.s} wide />
         <span className="tiny muted" style={{ fontWeight: 700 }}>{t('nextReview', { d: t(dueKey(w.s)) })}</span>
       </div>
+      )}
       <button className="btn ghost" onClick={onClose}>{t('close')}</button>
     </Sheet>
   );

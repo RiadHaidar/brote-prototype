@@ -570,6 +570,27 @@ p { margin: 0; text-wrap: pretty; }
 .friend-row { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 14px; background: var(--cream); text-align: left; }
 .sw-btns .btn { padding: 0 10px; font-size: 15px; white-space: nowrap; }
 
+/* learn (feature 1's teaching step) */
+.pcard { position: relative; }
+.pcard.isnew { box-shadow: 0 0 0 2px var(--teal) inset, var(--shadow); background: #F6FBF9; }
+.new-tag { position: absolute; top: 6px; right: 6px; font-size: 9px; font-weight: 800; letter-spacing: .06em; padding: 2px 6px; border-radius: 999px; background: var(--teal); color: #fff; }
+.new-count { color: var(--teal); }
+.learn-home { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r); background: var(--teal-soft); text-align: left; width: 100%; }
+.lh-pics { display: flex; font-size: 24px; line-height: 1; flex: none; }
+.lh-pics span { margin-right: -4px; }
+.learn-card { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.learn-pic { height: 140px; display: grid; place-items: center; }
+.learn-nopic { font-family: 'Fredoka'; font-weight: 600; font-size: 22px; color: var(--ink3); background: var(--sand); border-radius: 24px; padding: 30px 24px; }
+.learn-word { font-size: 40px; color: var(--orange); line-height: 1.05; }
+.learn-tr { font-family: 'Fredoka'; font-weight: 600; font-size: 22px; color: var(--teal); }
+.learn-ex { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; background: var(--paper); box-shadow: var(--shadow); width: 100%; text-align: left; font-size: 15px; }
+.check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.check-opt { min-height: 110px; border-radius: 18px; background: var(--paper); box-shadow: 0 4px 0 var(--line), 0 0 0 1.5px var(--line) inset; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 8px; transition: transform .1s, opacity .2s; }
+.check-opt:active { transform: translateY(2px); }
+.check-opt.ok { background: var(--teal-soft); box-shadow: 0 0 0 3px var(--teal) inset; }
+.check-opt.no { background: var(--orange-soft); box-shadow: 0 0 0 3px var(--orange) inset; animation: shake .35s ease; }
+.check-opt.dim { opacity: .45; }
+
 </style>
 </head>
 <body>
@@ -617,8 +638,80 @@ p { margin: 0; text-wrap: pretty; }
     W("remember", "to remember", "recordar", "verbs", null, 24, ["recortar", "regresar", "acordar"], ["to remind", "to resemble", "to recommend"]),
     W("open", "to open", "abrir", "verbs", null, 72, ["abrigar", "aburrir", "subir"], ["to own", "to oppose", "to opt"]),
     W("buy", "to buy", "comprar", "verbs", null, 50, ["comparar", "compartir", "comer"], ["to bury", "to be", "to try"]),
-    W("need", "to need", "necesitar", "verbs", null, 36, ["negociar", "nacer", "meditar"], ["to feed", "to read", "to nod"])
+    W("need", "to need", "necesitar", "verbs", null, 36, ["negociar", "nacer", "meditar"], ["to feed", "to read", "to nod"]),
+    // New words: not learned yet. They stay out of the games until finished in a Learn lesson.
+    N("plant", "plant", "la planta", "home", "🪴", ["la plata", "la planta baja", "la pluma"], ["plane", "planet", "paint"]),
+    N("bathtub", "bathtub", "la tina", "home", "🛁", ["la tinta", "la mina", "la tía"], ["bath", "bathrobe", "tub"], "la bañera"),
+    N("picture", "picture", "el cuadro", "home", "🖼️", ["el cuarto", "el cuaderno", "el cuadrado"], ["pitcher", "puncture", "mixture"]),
+    N("banana", "banana", "el plátano", "food", "🍌", ["el plato", "el plano", "el plántano"], ["bandana", "cabana", "bonanza"]),
+    N("carrot", "carrot", "la zanahoria", "food", "🥕", ["la zanja", "la noria", "la zarzamora"], ["parrot", "carat", "cart"]),
+    N("grapes", "grapes", "las uvas", "food", "🍇", ["las ubres", "las olas", "las avas"], ["grates", "drapes", "gapes"]),
+    N("bus", "bus", "el autobús", "travel", "🚌", ["el autor", "el autógrafo", "el abuso"], ["bush", "buzz", "boss"]),
+    N("hotel", "hotel", "el hotel", "travel", "🏨", ["el hostal", "el hotelero", "el motel"], ["hostel", "motel", "total"]),
+    N("tent", "tent", "la tienda de campaña", "travel", "⛺", ["la tienda", "la campana", "la tiendita"], ["tend", "tenth", "rent"]),
+    N("run", "to run", "correr", "verbs", null, ["corregir", "cortar", "correo"], ["to rub", "to ruin", "to rain"]),
+    N("read", "to read", "leer", "verbs", null, ["ver", "llevar", "leñar"], ["to reach", "to ride", "to lead"]),
+    N("write", "to write", "escribir", "verbs", null, ["escuchar", "escupir", "describir"], ["to wipe", "to wait", "to ride"])
   ];
+  function N(id, en, es, cat, pic, alikeEs, alikeEn, esB) {
+    return { ...W(id, en, es, cat, pic, 0, alikeEs, alikeEn, esB), isNew: true };
+  }
+  var EX = {
+    house: ["Mi casa es pequeña.", "My house is small."],
+    door: ["Cierra la puerta, por favor.", "Close the door, please."],
+    window: ["Abre la ventana.", "Open the window."],
+    bed: ["La cama es muy cómoda.", "The bed is very comfortable."],
+    chair: ["Siéntate en la silla.", "Sit on the chair."],
+    table: ["La comida está en la mesa.", "The food is on the table."],
+    sofa: ["El gato duerme en el sofá.", "The cat sleeps on the sofa."],
+    clock: ["El reloj está en la pared.", "The clock is on the wall."],
+    light: ["Apaga la luz.", "Turn off the light."],
+    mirror: ["Me miro en el espejo.", "I look at myself in the mirror."],
+    key: ["¿Dónde está la llave?", "Where is the key?"],
+    apple: ["Como una manzana cada día.", "I eat an apple every day."],
+    bread: ["Compro pan en la panadería.", "I buy bread at the bakery."],
+    water: ["Quiero un vaso de agua.", "I want a glass of water."],
+    cheese: ["Me gusta el queso.", "I like cheese."],
+    chicken: ["Hoy cenamos pollo.", "We are having chicken for dinner today."],
+    coffee: ["Un café con leche, por favor.", "A coffee with milk, please."],
+    egg: ["Desayuno un huevo.", "I have an egg for breakfast."],
+    milk: ["La leche está fría.", "The milk is cold."],
+    ticket: ["Necesito un boleto de tren.", "I need a train ticket."],
+    suitcase: ["Mi maleta es azul.", "My suitcase is blue."],
+    passport: ["No olvides el pasaporte.", "Don’t forget your passport."],
+    beach: ["Vamos a la playa.", "Let’s go to the beach."],
+    train: ["El tren sale a las tres.", "The train leaves at three."],
+    plane: ["El avión llega tarde.", "The plane is arriving late."],
+    car: ["El carro está en la calle.", "The car is on the street."],
+    map: ["¿Tienes un mapa de la ciudad?", "Do you have a map of the city?"],
+    eat: ["Vamos a comer a las dos.", "We are going to eat at two."],
+    sleep: ["Quiero dormir ocho horas.", "I want to sleep eight hours."],
+    remember: ["No recuerdo su nombre.", "I don’t remember his name."],
+    open: ["¿Puedes abrir la puerta?", "Can you open the door?"],
+    buy: ["Voy a comprar pan.", "I am going to buy bread."],
+    need: ["Necesito ayuda.", "I need help."],
+    plant: ["Riego la planta cada semana.", "I water the plant every week."],
+    bathtub: ["La tina está llena de agua.", "The bathtub is full of water."],
+    picture: ["Hay un cuadro en la sala.", "There is a picture in the living room."],
+    banana: ["El plátano está maduro.", "The banana is ripe."],
+    carrot: ["Al conejo le gusta la zanahoria.", "The rabbit likes the carrot."],
+    grapes: ["Las uvas son verdes.", "The grapes are green."],
+    bus: ["Tomo el autobús a las ocho.", "I take the bus at eight."],
+    hotel: ["El hotel está cerca de la playa.", "The hotel is near the beach."],
+    tent: ["Dormimos en una tienda de campaña.", "We sleep in a tent."],
+    run: ["Me gusta correr en el parque.", "I like to run in the park."],
+    read: ["Leo un libro cada mes.", "I read a book every month."],
+    write: ["Escribe tu nombre aquí.", "Write your name here."]
+  };
+  var exampleOf = (w, lang, accent) => {
+    const e = EX[w.id];
+    if (!e) return null;
+    let es = e[0];
+    if (accent === "b" && w.id === "car") es = "El coche está en la calle.";
+    if (accent === "b" && w.id === "ticket") es = "Necesito un billete de tren.";
+    if (accent === "b" && w.id === "bathtub") es = "La bañera está llena de agua.";
+    return lang === "en" ? [es, e[1]] : [e[1], es];
+  };
   var CATS = ["home", "food", "travel", "verbs"];
   var SORT_CATS = ["food", "travel", "home"];
   var CAT_PIC = { home: "🏠", food: "🍎", travel: "✈️", verbs: "🏃" };
@@ -665,7 +758,7 @@ p { margin: 0; text-wrap: pretty; }
       cat_travel: "Travel",
       cat_verbs: "Everyday verbs",
       wordsTitle: "Words",
-      wordsSub: "Browse by topic. Tap any word to hear it and see how well you know it.",
+      wordsSub: "Learn new words by topic, with pictures. Tap any word to hear it and see how well you know it.",
       nWords: "{n} words",
       searchPh: "Search in {c}",
       noResults: "No words match “{q}”",
@@ -720,6 +813,7 @@ p { margin: 0; text-wrap: pretty; }
       cardOf: "{a} / {b}",
       // quiz
       quizQ: "What is the {lang} word for “{w}”?",
+      quizRev: "What does “{w}” mean?",
       quizPic: "{q}",
       picQ_en: "¿Qué es esto?",
       picQ_es: "What is this?",
@@ -807,7 +901,28 @@ p { margin: 0; text-wrap: pretty; }
       you: "You",
       ai: "AI",
       aiName: "Robo ({l})",
-      toastNoAudio: "No audio voice in this browser."
+      toastNoAudio: "No audio voice in this browser.",
+      // learn
+      learnNew: "Learn {n} new words",
+      learnHint: "Picture, sound and an example for each, then a quick check",
+      allLearned: "All words in this topic learned",
+      newTag: "NEW",
+      nNew: "{n} new",
+      learnTitle: "Learn: {c}",
+      newOf: "New word {a} of {b}",
+      gotIt: "Got it",
+      checkTitle: "Quick check",
+      whichIs: "Which one is “{w}”?",
+      learnDoneTitle: "You learned {n} new words!",
+      learnDoneSub: "They’re in your review queue now. The games will bring them back before you forget them.",
+      practiseNow: "Practise them now",
+      backTopic: "Back to {c}",
+      notLearned: "Not learned yet",
+      learnIt: "Learn this topic’s new words",
+      homeLearn: "Learn new words",
+      homeLearnSub: "{n} new words in {c}",
+      learnBtn: "Learn",
+      allNew: "All new words learned. More unlock as you go."
     },
     es: {
       tagline: "Aprende las palabras que importan. Sin límites.",
@@ -851,7 +966,7 @@ p { margin: 0; text-wrap: pretty; }
       cat_travel: "Viajes",
       cat_verbs: "Verbos cotidianos",
       wordsTitle: "Palabras",
-      wordsSub: "Explora por tema. Toca una palabra para oírla y ver cuánto la recuerdas.",
+      wordsSub: "Aprende palabras nuevas por tema, con imágenes. Toca una palabra para oírla y ver cuánto la recuerdas.",
       nWords: "{n} palabras",
       searchPh: "Buscar en {c}",
       noResults: "Ninguna palabra coincide con “{q}”",
@@ -904,6 +1019,7 @@ p { margin: 0; text-wrap: pretty; }
       comeBackSoon: "Vuelve en esta sesión",
       cardOf: "{a} / {b}",
       quizQ: "¿Cómo se dice “{w}” en {lang}?",
+      quizRev: "¿Qué significa “{w}”?",
       quizPic: "{q}",
       picQ_en: "¿Qué es esto?",
       picQ_es: "What is this?",
@@ -985,7 +1101,27 @@ p { margin: 0; text-wrap: pretty; }
       you: "Tú",
       ai: "IA",
       aiName: "Robo ({l})",
-      toastNoAudio: "Este navegador no tiene voz."
+      toastNoAudio: "Este navegador no tiene voz.",
+      learnNew: "Aprender {n} palabras nuevas",
+      learnHint: "Imagen, sonido y un ejemplo para cada una, y un repaso rápido",
+      allLearned: "Ya aprendiste todas las palabras de este tema",
+      newTag: "NUEVA",
+      nNew: "{n} nuevas",
+      learnTitle: "Aprender: {c}",
+      newOf: "Palabra nueva {a} de {b}",
+      gotIt: "Entendido",
+      checkTitle: "Repaso rápido",
+      whichIs: "¿Cuál es “{w}”?",
+      learnDoneTitle: "¡Aprendiste {n} palabras nuevas!",
+      learnDoneSub: "Ya están en tu cola de repaso. Los juegos te las traerán antes de que las olvides.",
+      practiseNow: "Practicarlas ahora",
+      backTopic: "Volver a {c}",
+      notLearned: "Aún no aprendida",
+      learnIt: "Aprender las palabras nuevas del tema",
+      homeLearn: "Aprender palabras nuevas",
+      homeLearnSub: "{n} palabras nuevas en {c}",
+      learnBtn: "Aprender",
+      allNew: "Aprendiste todas las nuevas. Se desbloquean más con el tiempo."
     }
   };
   var PLACEMENT = {
@@ -1217,10 +1353,12 @@ p { margin: 0; text-wrap: pretty; }
     return /* @__PURE__ */ React.createElement("div", { className: "onb", "data-screen-label": "Onboarding: daily goal" }, /* @__PURE__ */ React.createElement("div", { className: "row" }, /* @__PURE__ */ React.createElement("button", { className: "iconbtn back", "aria-label": "Back", onClick: () => go("placement") }), /* @__PURE__ */ React.createElement("div", { className: "grow" }, /* @__PURE__ */ React.createElement(Steps, { n: 3 }))), /* @__PURE__ */ React.createElement("span", { className: "eyebrow" }, t("step", { n: 3 })), /* @__PURE__ */ React.createElement("h2", { style: { fontSize: 26 } }, t("goalTitle")), /* @__PURE__ */ React.createElement("p", { className: "muted" }, t("goalSub")), /* @__PURE__ */ React.createElement("div", { className: "col" }, opts.map((o) => /* @__PURE__ */ React.createElement("button", { key: o.k, className: `goal-opt ${goal === o.k ? "on" : ""}`, onClick: () => setGoal(o.k) }, /* @__PURE__ */ React.createElement("span", { className: "dots" }, [1, 2, 3].map((i) => /* @__PURE__ */ React.createElement("i", { key: i, className: i <= o.f ? "f" : "", style: { height: 8 + i * 6 } }))), /* @__PURE__ */ React.createElement("span", { className: "grow" }, /* @__PURE__ */ React.createElement("b", { className: "fred", style: { fontSize: 18 } }, o.label), /* @__PURE__ */ React.createElement("br", null), /* @__PURE__ */ React.createElement("span", { className: "muted sm" }, t("newWords", { n: o.k }))), /* @__PURE__ */ React.createElement("span", { className: "muted sm", style: { fontWeight: 800 } }, t("mins", { n: o.m }))))), /* @__PURE__ */ React.createElement("div", { className: "col", style: { gap: 8 } }, /* @__PURE__ */ React.createElement("span", { className: "eyebrow" }, t("variantTitle")), /* @__PURE__ */ React.createElement("div", { className: "seg", style: { background: "var(--sand)" } }, /* @__PURE__ */ React.createElement("button", { className: accent === "a" ? "on" : "", onClick: () => setAccent("a") }, t("variantA")), /* @__PURE__ */ React.createElement("button", { className: accent === "b" ? "on" : "", onClick: () => setAccent("b") }, t("variantB")))), /* @__PURE__ */ React.createElement("div", { style: { flex: 1 } }), /* @__PURE__ */ React.createElement("button", { className: "btn primary", onClick: () => go("home") }, t("startLearning")));
   }
   function Home() {
-    const { t, lang, accent, words, go, goal, today, streak, premium, openPremium } = useApp();
+    const { t, lang, accent, words, allWords, go, goal, today, streak, premium, openPremium } = useApp();
+    const newCat = CATS.find((c) => allWords.some((w) => w.cat === c && w.isNew));
+    const newN = newCat ? allWords.filter((w) => w.cat === newCat && w.isNew).length : 0;
     const danger = words.filter((w) => w.s < 35);
     const due = words.filter((w) => w.s < 60).length;
-    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "body", "data-screen-label": "Home" }, /* @__PURE__ */ React.createElement("div", { className: "row between", style: { paddingTop: 4 } }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", { className: "eyebrow" }, t("hi")), /* @__PURE__ */ React.createElement("h2", { style: { fontSize: 26 } }, "brote")), /* @__PURE__ */ React.createElement("div", { className: "row", style: { gap: 8 } }, premium && /* @__PURE__ */ React.createElement("span", { className: "chip prem" }, "★ ", t("premiumOn")), /* @__PURE__ */ React.createElement("span", { className: "chip" }, /* @__PURE__ */ React.createElement("span", { className: "flame" }), " ", t("streak", { n: streak })))), /* @__PURE__ */ React.createElement("div", { className: "card row", style: { gap: 14 } }, /* @__PURE__ */ React.createElement(GoalRing, { a: Math.min(today, goal), b: goal }), /* @__PURE__ */ React.createElement("div", { className: "grow" }, /* @__PURE__ */ React.createElement("b", { className: "fred", style: { fontSize: 18 } }, t("todayGoal")), /* @__PURE__ */ React.createElement("p", { className: "muted sm" }, t("reviews", { a: Math.min(today, goal), b: goal })), /* @__PURE__ */ React.createElement("p", { className: "tiny muted", style: { marginTop: 4, fontWeight: 700 } }, t("queue", { n: due })))), danger.length > 0 && /* @__PURE__ */ React.createElement("button", { className: "danger-card", onClick: () => go("rescue") }, /* @__PURE__ */ React.createElement("span", { className: "danger-ic" }, "!"), /* @__PURE__ */ React.createElement("span", { className: "grow" }, /* @__PURE__ */ React.createElement("b", { className: "fred", style: { fontSize: 17 } }, t("danger", { n: Math.min(5, danger.length) })), /* @__PURE__ */ React.createElement("br", null), /* @__PURE__ */ React.createElement("span", { className: "sm", style: { color: "#8a2e08" } }, t("dangerSub")), /* @__PURE__ */ React.createElement("span", { className: "danger-words" }, danger.slice(0, 5).map((w) => /* @__PURE__ */ React.createElement("span", { key: w.id }, target(w, lang, accent))))), /* @__PURE__ */ React.createElement("span", { className: "btn small primary", style: { minHeight: 36 } }, t("rescueBtn"))), /* @__PURE__ */ React.createElement("div", { className: "col", style: { gap: 8 } }, /* @__PURE__ */ React.createElement("span", { className: "eyebrow" }, t("quickStart")), /* @__PURE__ */ React.createElement("div", { className: "quick-grid" }, [
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "body", "data-screen-label": "Home" }, /* @__PURE__ */ React.createElement("div", { className: "row between", style: { paddingTop: 4 } }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", { className: "eyebrow" }, t("hi")), /* @__PURE__ */ React.createElement("h2", { style: { fontSize: 26 } }, "brote")), /* @__PURE__ */ React.createElement("div", { className: "row", style: { gap: 8 } }, premium && /* @__PURE__ */ React.createElement("span", { className: "chip prem" }, "★ ", t("premiumOn")), /* @__PURE__ */ React.createElement("span", { className: "chip" }, /* @__PURE__ */ React.createElement("span", { className: "flame" }), " ", t("streak", { n: streak })))), /* @__PURE__ */ React.createElement("div", { className: "card row", style: { gap: 14 } }, /* @__PURE__ */ React.createElement(GoalRing, { a: Math.min(today, goal), b: goal }), /* @__PURE__ */ React.createElement("div", { className: "grow" }, /* @__PURE__ */ React.createElement("b", { className: "fred", style: { fontSize: 18 } }, t("todayGoal")), /* @__PURE__ */ React.createElement("p", { className: "muted sm" }, t("reviews", { a: Math.min(today, goal), b: goal })), /* @__PURE__ */ React.createElement("p", { className: "tiny muted", style: { marginTop: 4, fontWeight: 700 } }, t("queue", { n: due })))), danger.length > 0 && /* @__PURE__ */ React.createElement("button", { className: "danger-card", onClick: () => go("rescue") }, /* @__PURE__ */ React.createElement("span", { className: "danger-ic" }, "!"), /* @__PURE__ */ React.createElement("span", { className: "grow" }, /* @__PURE__ */ React.createElement("b", { className: "fred", style: { fontSize: 17 } }, t("danger", { n: Math.min(5, danger.length) })), /* @__PURE__ */ React.createElement("br", null), /* @__PURE__ */ React.createElement("span", { className: "sm", style: { color: "#8a2e08" } }, t("dangerSub")), /* @__PURE__ */ React.createElement("span", { className: "danger-words" }, danger.slice(0, 5).map((w) => /* @__PURE__ */ React.createElement("span", { key: w.id }, target(w, lang, accent))))), /* @__PURE__ */ React.createElement("span", { className: "btn small primary", style: { minHeight: 36 } }, t("rescueBtn"))), newCat ? /* @__PURE__ */ React.createElement("button", { className: "learn-home", onClick: () => go("learn", { cat: newCat }) }, /* @__PURE__ */ React.createElement("span", { className: "lh-pics" }, allWords.filter((w) => w.cat === newCat && w.isNew).slice(0, 3).map((w) => /* @__PURE__ */ React.createElement("span", { key: w.id }, w.pic || "Aa"))), /* @__PURE__ */ React.createElement("span", { className: "grow" }, /* @__PURE__ */ React.createElement("b", { className: "fred", style: { fontSize: 17 } }, t("homeLearn")), /* @__PURE__ */ React.createElement("br", null), /* @__PURE__ */ React.createElement("span", { className: "sm muted" }, t("homeLearnSub", { n: Math.min(6, newN), c: t("cat_" + newCat) }))), /* @__PURE__ */ React.createElement("span", { className: "btn small teal", style: { minHeight: 36 } }, t("learnBtn"))) : /* @__PURE__ */ React.createElement("p", { className: "tiny muted", style: { fontWeight: 800 } }, "✓ ", t("allNew")), /* @__PURE__ */ React.createElement("div", { className: "col", style: { gap: 8 } }, /* @__PURE__ */ React.createElement("span", { className: "eyebrow" }, t("quickStart")), /* @__PURE__ */ React.createElement("div", { className: "quick-grid" }, [
       ["game-swipe", "swipe", "g_swipe"],
       ["game-quiz", "quiz", "g_quiz"],
       ["game-pairs", "pairs", "g_pairs"],
@@ -1228,15 +1366,17 @@ p { margin: 0; text-wrap: pretty; }
     ].map(([r, ic, k]) => /* @__PURE__ */ React.createElement("button", { key: r, className: "quick", onClick: () => go(r) }, /* @__PURE__ */ React.createElement("span", { className: `gicon ${ic}` }), /* @__PURE__ */ React.createElement("b", null, t(k)))))), /* @__PURE__ */ React.createElement("div", { className: "col", style: { gap: 8 } }, /* @__PURE__ */ React.createElement("div", { className: "row between" }, /* @__PURE__ */ React.createElement("span", { className: "eyebrow" }, t("categories")), /* @__PURE__ */ React.createElement("button", { className: "link", onClick: () => go("words") }, t("words"), " →")), /* @__PURE__ */ React.createElement("div", { className: "cat-strip" }, CATS.map((c) => /* @__PURE__ */ React.createElement("button", { key: c, className: "cat-mini", onClick: () => go("category", { cat: c }) }, /* @__PURE__ */ React.createElement("span", { className: "cm-pic" }, CAT_PIC[c]), /* @__PURE__ */ React.createElement("b", null, t("cat_" + c)))))), !premium && /* @__PURE__ */ React.createElement("button", { className: "prem-banner", onClick: openPremium }, /* @__PURE__ */ React.createElement("span", null, "★"), /* @__PURE__ */ React.createElement("span", { className: "grow" }, /* @__PURE__ */ React.createElement("b", null, t("goPremium")), " ", /* @__PURE__ */ React.createElement("span", { className: "muted tiny" }, "· ", t("premiumOnce")), /* @__PURE__ */ React.createElement("br", null), /* @__PURE__ */ React.createElement("span", { className: "tiny muted" }, t("pr1"), " · ", t("pr2"), " · ", t("pr3"))), /* @__PURE__ */ React.createElement("span", { className: "arrow-r" }))), /* @__PURE__ */ React.createElement(TabBar, { active: "home" }));
   }
   function Words() {
-    const { t, words, go } = useApp();
+    const { t, allWords: words, go } = useApp();
     return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "topbar" }, /* @__PURE__ */ React.createElement("h2", { style: { fontSize: 26 } }, t("wordsTitle"))), /* @__PURE__ */ React.createElement("div", { className: "body", "data-screen-label": "Words: categories", style: { paddingTop: 0 } }, /* @__PURE__ */ React.createElement("p", { className: "muted sm" }, t("wordsSub")), /* @__PURE__ */ React.createElement("div", { className: "cat-grid" }, CATS.map((c) => {
       const list = words.filter((w) => w.cat === c);
-      const avg = Math.round(list.reduce((a, w) => a + w.s, 0) / list.length);
-      return /* @__PURE__ */ React.createElement("button", { key: c, className: "cat-card", onClick: () => go("category", { cat: c }) }, /* @__PURE__ */ React.createElement("span", { className: "cc-pics" }, list.filter((w) => w.pic).slice(0, 3).map((w) => /* @__PURE__ */ React.createElement("span", { key: w.id }, w.pic)), !list.some((w) => w.pic) && /* @__PURE__ */ React.createElement("span", { className: "cc-text" }, "Aa")), /* @__PURE__ */ React.createElement("b", { className: "fred" }, t("cat_" + c)), /* @__PURE__ */ React.createElement("span", { className: "tiny muted", style: { fontWeight: 700 } }, t("nWords", { n: list.length })), /* @__PURE__ */ React.createElement(StrengthBar, { s: avg, wide: true }));
+      const learned = list.filter((w) => !w.isNew);
+      const avg = Math.round(learned.reduce((a, w) => a + w.s, 0) / Math.max(1, learned.length));
+      const nNew = list.length - learned.length;
+      return /* @__PURE__ */ React.createElement("button", { key: c, className: "cat-card", onClick: () => go("category", { cat: c }) }, /* @__PURE__ */ React.createElement("span", { className: "cc-pics" }, list.filter((w) => w.pic).slice(0, 3).map((w) => /* @__PURE__ */ React.createElement("span", { key: w.id }, w.pic)), !list.some((w) => w.pic) && /* @__PURE__ */ React.createElement("span", { className: "cc-text" }, "Aa")), /* @__PURE__ */ React.createElement("b", { className: "fred" }, t("cat_" + c)), /* @__PURE__ */ React.createElement("span", { className: "tiny muted", style: { fontWeight: 700 } }, t("nWords", { n: list.length }), nNew ? /* @__PURE__ */ React.createElement("span", { className: "new-count" }, " · ", t("nNew", { n: nNew })) : null), /* @__PURE__ */ React.createElement(StrengthBar, { s: avg, wide: true }));
     }))), /* @__PURE__ */ React.createElement(TabBar, { active: "words" }));
   }
   function Category() {
-    const { t, lang, accent, words, go, route } = useApp();
+    const { t, lang, accent, allWords: words, go, route } = useApp();
     const cat = route.cat || "home";
     const [q, setQ] = useState2("");
     const [searching, setSearching] = useState2(false);
@@ -1247,6 +1387,7 @@ p { margin: 0; text-wrap: pretty; }
     const ql = q.trim().toLowerCase();
     const shown = ql ? list.filter((w) => (w.en + " " + w.es + " " + (w.esB || "")).toLowerCase().includes(ql)) : list;
     const word = open && words.find((w) => w.id === open);
+    const newCount = list.filter((w) => w.isNew).length;
     return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "topbar cat-top" }, /* @__PURE__ */ React.createElement("button", { className: "iconbtn back", "aria-label": "Back", onClick: () => go("words") }), searching ? /* @__PURE__ */ React.createElement(
       "input",
       {
@@ -1259,17 +1400,17 @@ p { margin: 0; text-wrap: pretty; }
     ) : /* @__PURE__ */ React.createElement("h2", { className: "grow cat-title" }, t("cat_" + cat)), /* @__PURE__ */ React.createElement("button", { className: "iconbtn", "aria-label": "Search", onClick: () => {
       setSearching((s) => !s);
       setQ("");
-    } }, searching ? /* @__PURE__ */ React.createElement("span", { className: "x" }) : /* @__PURE__ */ React.createElement("span", { className: "ic-search" })), /* @__PURE__ */ React.createElement("button", { className: "iconbtn", "aria-label": "More", onClick: () => setMenu(true) }, /* @__PURE__ */ React.createElement("span", { className: "ic-more" }))), /* @__PURE__ */ React.createElement("div", { className: "body", "data-screen-label": "Words: picture grid", style: { paddingTop: 2 } }, /* @__PURE__ */ React.createElement("div", { className: "row between" }, /* @__PURE__ */ React.createElement("span", { className: "tiny muted", style: { fontWeight: 800 } }, t("nWords", { n: list.length })), /* @__PURE__ */ React.createElement("button", { className: "link tiny", onClick: () => setHideTr((h) => !h) }, hideTr ? t("showTr") : t("hideTr"))), shown.length === 0 && /* @__PURE__ */ React.createElement("p", { className: "muted sm", style: { textAlign: "center", padding: 20 } }, t("noResults", { q })), /* @__PURE__ */ React.createElement("div", { className: "pgrid" }, shown.map((w) => /* @__PURE__ */ React.createElement("button", { key: w.id, className: `pcard ${w.pic ? "" : "nopic"}`, onClick: () => setOpen(w.id) }, /* @__PURE__ */ React.createElement(Pic, { w, size: 46 }), /* @__PURE__ */ React.createElement("b", { className: "pc-word" }, target(w, lang, accent)), /* @__PURE__ */ React.createElement("span", { className: `pc-tr ${hideTr ? "hid" : ""}` }, native(w, lang, accent)), /* @__PURE__ */ React.createElement(StrengthBar, { s: w.s })))), /* @__PURE__ */ React.createElement("button", { className: "btn primary", onClick: () => go("games", { cat }) }, t("practiseCat"))), menu && /* @__PURE__ */ React.createElement(Sheet, { onClose: () => setMenu(false) }, /* @__PURE__ */ React.createElement("h3", { style: { fontSize: 20 } }, t("menuTitle", { c: t("cat_" + cat) })), /* @__PURE__ */ React.createElement("button", { className: "menu-item", onClick: () => {
+    } }, searching ? /* @__PURE__ */ React.createElement("span", { className: "x" }) : /* @__PURE__ */ React.createElement("span", { className: "ic-search" })), /* @__PURE__ */ React.createElement("button", { className: "iconbtn", "aria-label": "More", onClick: () => setMenu(true) }, /* @__PURE__ */ React.createElement("span", { className: "ic-more" }))), /* @__PURE__ */ React.createElement("div", { className: "body", "data-screen-label": "Words: picture grid", style: { paddingTop: 2 } }, /* @__PURE__ */ React.createElement("div", { className: "row between" }, /* @__PURE__ */ React.createElement("span", { className: "tiny muted", style: { fontWeight: 800 } }, t("nWords", { n: list.length })), /* @__PURE__ */ React.createElement("button", { className: "link tiny", onClick: () => setHideTr((h) => !h) }, hideTr ? t("showTr") : t("hideTr"))), newCount > 0 && !ql && /* @__PURE__ */ React.createElement("button", { className: "learn-home", onClick: () => go("learn", { cat }) }, /* @__PURE__ */ React.createElement("span", { className: "lh-pics" }, list.filter((w) => w.isNew).slice(0, 3).map((w) => /* @__PURE__ */ React.createElement("span", { key: w.id }, w.pic || "Aa"))), /* @__PURE__ */ React.createElement("span", { className: "grow" }, /* @__PURE__ */ React.createElement("b", { className: "fred", style: { fontSize: 16 } }, t("learnNew", { n: Math.min(6, newCount) })), /* @__PURE__ */ React.createElement("br", null), /* @__PURE__ */ React.createElement("span", { className: "tiny muted", style: { fontWeight: 700 } }, t("learnHint"))), /* @__PURE__ */ React.createElement("span", { className: "btn small teal", style: { minHeight: 36 } }, t("learnBtn"))), shown.length === 0 && /* @__PURE__ */ React.createElement("p", { className: "muted sm", style: { textAlign: "center", padding: 20 } }, t("noResults", { q })), /* @__PURE__ */ React.createElement("div", { className: "pgrid" }, shown.map((w) => /* @__PURE__ */ React.createElement("button", { key: w.id, className: `pcard ${w.pic ? "" : "nopic"} ${w.isNew ? "isnew" : ""}`, onClick: () => setOpen(w.id) }, w.isNew && /* @__PURE__ */ React.createElement("span", { className: "new-tag" }, t("newTag")), /* @__PURE__ */ React.createElement(Pic, { w, size: 46 }), /* @__PURE__ */ React.createElement("b", { className: "pc-word" }, target(w, lang, accent)), /* @__PURE__ */ React.createElement("span", { className: `pc-tr ${hideTr ? "hid" : ""}` }, native(w, lang, accent)), w.isNew ? /* @__PURE__ */ React.createElement("span", { className: "tiny muted", style: { fontWeight: 800 } }, t("notLearned")) : /* @__PURE__ */ React.createElement(StrengthBar, { s: w.s })))), newCount === 0 && /* @__PURE__ */ React.createElement("p", { className: "tiny muted", style: { textAlign: "center", fontWeight: 800 } }, "✓ ", t("allLearned")), /* @__PURE__ */ React.createElement("button", { className: "btn primary", onClick: () => go("games", { cat }) }, t("practiseCat"))), menu && /* @__PURE__ */ React.createElement(Sheet, { onClose: () => setMenu(false) }, /* @__PURE__ */ React.createElement("h3", { style: { fontSize: 20 } }, t("menuTitle", { c: t("cat_" + cat) })), newCount > 0 && /* @__PURE__ */ React.createElement("button", { className: "menu-item", onClick: () => go("learn", { cat }) }, t("learnNew", { n: Math.min(6, newCount) })), /* @__PURE__ */ React.createElement("button", { className: "menu-item", onClick: () => {
       setHideTr((h) => !h);
       setMenu(false);
     } }, hideTr ? t("showTr") : t("hideTr")), /* @__PURE__ */ React.createElement("button", { className: "menu-item", onClick: () => go("game-swipe", { cat }) }, t("g_swipe")), /* @__PURE__ */ React.createElement("button", { className: "menu-item", onClick: () => go("game-quiz", { cat }) }, t("g_quiz")), /* @__PURE__ */ React.createElement("button", { className: "menu-item", onClick: () => go("game-pairs", { cat }) }, t("g_pairs"))), word && /* @__PURE__ */ React.createElement(WordSheet, { w: word, onClose: () => setOpen(null) }));
   }
   function WordSheet({ w, onClose }) {
-    const { t, lang, accent, speakWord, premium, openPremium, toast } = useApp();
+    const { t, lang, accent, speakWord, premium, openPremium, toast, go } = useApp();
     const lv = levelOf(w.s);
     return /* @__PURE__ */ React.createElement(Sheet, { onClose }, /* @__PURE__ */ React.createElement("div", { className: "ws-head" }, /* @__PURE__ */ React.createElement(Pic, { w, size: 72, label: native(w, lang, accent) }), /* @__PURE__ */ React.createElement("div", { className: "grow" }, /* @__PURE__ */ React.createElement("h2", { style: { fontSize: 30, color: "var(--orange)" } }, target(w, lang, accent)), /* @__PURE__ */ React.createElement("p", { className: "fred", style: { fontSize: 20, color: "var(--teal)" } }, native(w, lang, accent)), w.esB && lang === "en" && /* @__PURE__ */ React.createElement("p", { className: "tiny muted", style: { fontWeight: 700 } }, accent === "b" ? "Latin America: " + w.es : "Spain: " + w.esB))), /* @__PURE__ */ React.createElement("div", { className: "row", style: { gap: 10 } }, /* @__PURE__ */ React.createElement("button", { className: "btn teal small grow", onClick: () => {
       if (!speakWord(w)) toast(t("toastNoAudio"));
-    } }, "🔊 ", t("hear")), /* @__PURE__ */ React.createElement("button", { className: "btn ghost small grow", onClick: () => premium ? speakWord(w, 0.9) || toast(t("toastNoAudio")) : openPremium() }, "✨ ", premium ? t("aiVoice") : t("aiVoiceLocked"))), /* @__PURE__ */ React.createElement("div", { className: "col", style: { gap: 6 } }, /* @__PURE__ */ React.createElement("div", { className: "row between" }, /* @__PURE__ */ React.createElement("span", { className: "eyebrow" }, t("strength")), /* @__PURE__ */ React.createElement("span", { className: "tiny", style: { fontWeight: 800 } }, t("lv" + lv))), /* @__PURE__ */ React.createElement(StrengthBar, { s: w.s, wide: true }), /* @__PURE__ */ React.createElement("span", { className: "tiny muted", style: { fontWeight: 700 } }, t("nextReview", { d: t(dueKey(w.s)) }))), /* @__PURE__ */ React.createElement("button", { className: "btn ghost", onClick: onClose }, t("close")));
+    } }, "🔊 ", t("hear")), /* @__PURE__ */ React.createElement("button", { className: "btn ghost small grow", onClick: () => premium ? speakWord(w, 0.9) || toast(t("toastNoAudio")) : openPremium() }, "✨ ", premium ? t("aiVoice") : t("aiVoiceLocked"))), w.isNew ? /* @__PURE__ */ React.createElement("button", { className: "btn primary", onClick: () => go("learn", { cat: w.cat }) }, "🌱 ", t("learnIt")) : /* @__PURE__ */ React.createElement("div", { className: "col", style: { gap: 6 } }, /* @__PURE__ */ React.createElement("div", { className: "row between" }, /* @__PURE__ */ React.createElement("span", { className: "eyebrow" }, t("strength")), /* @__PURE__ */ React.createElement("span", { className: "tiny", style: { fontWeight: 800 } }, t("lv" + lv))), /* @__PURE__ */ React.createElement(StrengthBar, { s: w.s, wide: true }), /* @__PURE__ */ React.createElement("span", { className: "tiny muted", style: { fontWeight: 700 } }, t("nextReview", { d: t(dueKey(w.s)) }))), /* @__PURE__ */ React.createElement("button", { className: "btn ghost", onClick: onClose }, t("close")));
   }
   function Games() {
     const { t, words, go, route } = useApp();
@@ -1333,14 +1474,86 @@ p { margin: 0; text-wrap: pretty; }
     } }, t("prBuy")), /* @__PURE__ */ React.createElement("div", { className: "row between" }, /* @__PURE__ */ React.createElement("span", { className: "tiny muted" }, t("prDemo")), /* @__PURE__ */ React.createElement("button", { className: "link tiny", onClick: () => toast(t("prDemo")) }, t("restore"))));
   }
 
+  // src/learn.jsx
+  var { useState: useState3, useEffect: useEffect3, useMemo: useMemo2 } = React;
+  function Learn() {
+    const { t, lang, accent, allWords, go, route, speakWord, learnWords } = useApp();
+    const cat = route.cat || "home";
+    const lesson = useMemo2(() => allWords.filter((w) => w.cat === cat && w.isNew).slice(0, 6), []);
+    const steps = useMemo2(() => {
+      const s = [];
+      lesson.forEach((w, i2) => {
+        s.push({ type: "intro", w, n: i2 + 1 });
+        const groupEnd = (i2 + 1) % 3 === 0 || i2 === lesson.length - 1;
+        if (groupEnd) {
+          const group = lesson.slice(Math.floor(i2 / 3) * 3, i2 + 1);
+          shuffle(group).forEach((g) => s.push({ type: "check", w: g, group }));
+        }
+      });
+      return s;
+    }, []);
+    const [i, setI] = useState3(0);
+    const [results, setResults] = useState3({});
+    const [done, setDone] = useState3(false);
+    const exit = () => go("category", { cat });
+    if (!lesson.length) {
+      return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "topbar" }, /* @__PURE__ */ React.createElement("button", { className: "iconbtn x", "aria-label": t("exit"), onClick: exit }), /* @__PURE__ */ React.createElement("b", { className: "fred" }, t("learnTitle", { c: t("cat_" + cat) }))), /* @__PURE__ */ React.createElement("div", { className: "body" }, /* @__PURE__ */ React.createElement("p", { className: "muted" }, t("allLearned"))));
+    }
+    const next = (res) => {
+      const r = res ? { ...results, ...res } : results;
+      setResults(r);
+      if (i + 1 >= steps.length) {
+        learnWords(Object.fromEntries(lesson.map((w) => [w.id, r[w.id] !== false])));
+        setDone(true);
+      } else setI(i + 1);
+    };
+    if (done) {
+      return /* @__PURE__ */ React.createElement("div", { className: "body", "data-screen-label": "Learn: done", style: { paddingTop: 16 } }, /* @__PURE__ */ React.createElement("div", { className: "sum-hero" }, /* @__PURE__ */ React.createElement("span", { className: "sum-badge" }, "🌱"), /* @__PURE__ */ React.createElement("h2", { style: { fontSize: 28, textAlign: "center" } }, t("learnDoneTitle", { n: lesson.length })), /* @__PURE__ */ React.createElement("p", { className: "muted sm", style: { textAlign: "center" } }, t("learnDoneSub"))), /* @__PURE__ */ React.createElement("div", { className: "card col", style: { gap: 8 } }, lesson.map((w) => /* @__PURE__ */ React.createElement("div", { key: w.id, className: "row", style: { gap: 10 } }, w.pic ? /* @__PURE__ */ React.createElement(Pic, { w, size: 26 }) : /* @__PURE__ */ React.createElement("span", { className: "pic none", style: { fontSize: 11, width: 30, height: 30 } }, "Aa"), /* @__PURE__ */ React.createElement("b", { className: "grow" }, target(w, lang, accent), " ", /* @__PURE__ */ React.createElement("span", { className: "muted sm" }, "· ", native(w, lang, accent))), /* @__PURE__ */ React.createElement("span", { className: "tiny", style: { fontWeight: 800, color: results[w.id] === false ? "var(--orange)" : "var(--teal)" } }, results[w.id] === false ? "↻" : "✓")))), /* @__PURE__ */ React.createElement("div", { className: "col", style: { gap: 12, marginTop: "auto" } }, /* @__PURE__ */ React.createElement("button", { className: "btn primary", onClick: () => go("game-swipe", { ids: lesson.map((w) => w.id) }) }, t("practiseNow")), /* @__PURE__ */ React.createElement("button", { className: "btn ghost", onClick: exit }, t("backTopic", { c: t("cat_" + cat) }))));
+    }
+    const step = steps[i];
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "ghead" }, /* @__PURE__ */ React.createElement("button", { className: "iconbtn x", "aria-label": t("exit"), onClick: exit }), /* @__PURE__ */ React.createElement("span", { className: "title" }, t("learnTitle", { c: t("cat_" + cat) }))), /* @__PURE__ */ React.createElement("div", { className: "gmeta" }, /* @__PURE__ */ React.createElement("div", { className: "timebar" }, /* @__PURE__ */ React.createElement("i", { style: { width: `${i / steps.length * 100}%` } }))), /* @__PURE__ */ React.createElement("div", { className: "body", "data-screen-label": step.type === "intro" ? "Learn: new word" : "Learn: quick check", style: { paddingTop: 6 } }, step.type === "intro" ? /* @__PURE__ */ React.createElement(Intro, { key: i, w: step.w, n: step.n, total: lesson.length, onNext: () => next() }) : /* @__PURE__ */ React.createElement(Check, { key: i, w: step.w, group: step.group, onDone: (ok) => next({ [step.w.id]: ok && results[step.w.id] !== false }) })));
+  }
+  function Intro({ w, n, total, onNext }) {
+    const { t, lang, accent, speakWord } = useApp();
+    const ex = exampleOf(w, lang, accent);
+    const sentenceCode = lang === "en" ? accent === "b" ? "es-ES" : "es-MX" : accent === "b" ? "en-GB" : "en-US";
+    useEffect3(() => {
+      const id = setTimeout(() => speakWord(w), 350);
+      return () => clearTimeout(id);
+    }, []);
+    return /* @__PURE__ */ React.createElement("div", { className: "learn-card" }, /* @__PURE__ */ React.createElement("div", { className: "row between", style: { width: "100%" } }, /* @__PURE__ */ React.createElement("span", { className: "badge prem", style: { background: "var(--teal-soft)", color: "var(--teal)" } }, t("newOf", { a: n, b: total })), /* @__PURE__ */ React.createElement(Flag, { which: lang === "en" ? "es" : "en" })), /* @__PURE__ */ React.createElement("div", { className: "learn-pic" }, w.pic ? /* @__PURE__ */ React.createElement("span", { className: "pic", style: { fontSize: 110 } }, w.pic) : /* @__PURE__ */ React.createElement("span", { className: "learn-nopic" }, native(w, lang, accent))), /* @__PURE__ */ React.createElement("h2", { className: "learn-word" }, target(w, lang, accent)), /* @__PURE__ */ React.createElement("p", { className: "learn-tr" }, native(w, lang, accent)), /* @__PURE__ */ React.createElement("button", { className: "btn teal small", onClick: () => speakWord(w) }, "🔊 ", t("hear")), ex && /* @__PURE__ */ React.createElement("button", { className: "learn-ex", onClick: () => speak(ex[0], sentenceCode) }, /* @__PURE__ */ React.createElement("span", null, "🔊 ", /* @__PURE__ */ React.createElement("b", null, ex[0])), /* @__PURE__ */ React.createElement("span", { className: "muted sm" }, ex[1])), /* @__PURE__ */ React.createElement("button", { className: "btn primary", style: { width: "100%", marginTop: "auto" }, onClick: onNext }, t("gotIt"), " →"));
+  }
+  function Check({ w, group, onDone }) {
+    const { t, lang, accent, allWords, speakWord } = useApp();
+    const opts = useMemo2(() => {
+      const extra = shuffle(allWords.filter((x) => x.cat === w.cat && !group.some((g) => g.id === x.id))).slice(0, 4 - group.length);
+      return shuffle(group.concat(extra));
+    }, []);
+    const [picked, setPicked] = useState3(null);
+    useEffect3(() => {
+      const id = setTimeout(() => speakWord(w), 300);
+      return () => clearTimeout(id);
+    }, []);
+    const pick = (o) => {
+      if (picked) return;
+      setPicked(o.id);
+      setTimeout(() => onDone(o.id === w.id), o.id === w.id ? 700 : 1500);
+    };
+    const usePics = opts.every((o) => o.pic);
+    return /* @__PURE__ */ React.createElement("div", { className: "quizbox" }, /* @__PURE__ */ React.createElement("div", { className: "quiz-q" }, /* @__PURE__ */ React.createElement("span", { className: "eyebrow" }, t("checkTitle")), /* @__PURE__ */ React.createElement("h3", { className: "quiz-title" }, t("whichIs", { w: target(w, lang, accent) })), /* @__PURE__ */ React.createElement("button", { className: "link sm", onClick: () => speakWord(w) }, "🔊 ", t("hear"))), /* @__PURE__ */ React.createElement("div", { className: "check-grid" }, opts.map((o) => {
+      const st = picked ? o.id === w.id ? "ok" : o.id === picked ? "no" : "dim" : "";
+      return /* @__PURE__ */ React.createElement("button", { key: o.id, className: `check-opt ${st}`, onClick: () => pick(o) }, usePics ? /* @__PURE__ */ React.createElement("span", { className: "pic", style: { fontSize: 54 } }, o.pic) : /* @__PURE__ */ React.createElement("b", { className: "fred", style: { fontSize: 18 } }, native(o, lang, accent)), picked && /* @__PURE__ */ React.createElement("span", { className: "tiny", style: { fontWeight: 800 } }, native(o, lang, accent)));
+    })));
+  }
+
   // src/games.jsx
-  var { useState: useState3, useEffect: useEffect3, useRef: useRef2, useMemo: useMemo2, useCallback: useCallback2 } = React;
+  var { useState: useState4, useEffect: useEffect4, useRef: useRef2, useMemo: useMemo3, useCallback: useCallback2 } = React;
   var poolFor = (words, cat) => cat ? words.filter((w) => w.cat === cat) : words;
   function SwipeCard({ w, onDone, combo, addFloat, behind }) {
     const { t, lang, accent, speakWord, answer } = useApp();
-    const [flipped, setFlipped] = useState3(false);
-    const [drag, setDrag] = useState3(null);
-    const [out, setOut] = useState3(0);
+    const [flipped, setFlipped] = useState4(false);
+    const [drag, setDrag] = useState4(null);
+    const [out, setOut] = useState4(0);
     const moved = useRef2(false);
     const ref = useRef2(null);
     const commit = (ok) => {
@@ -1421,10 +1634,10 @@ p { margin: 0; text-wrap: pretty; }
   }
   function SwipeCards() {
     const { t, words, finish, route, go } = useApp();
-    const [deck, setDeck] = useState3(() => queue(poolFor(words, route.cat), 10));
-    const [i, setI] = useState3(0);
-    const [note, setNote] = useState3(null);
-    const [requeued, setRequeued] = useState3([]);
+    const [deck, setDeck] = useState4(() => route.ids ? shuffle(words.filter((w2) => route.ids.includes(w2.id))) : queue(poolFor(words, route.cat), 10));
+    const [i, setI] = useState4(0);
+    const [note, setNote] = useState4(null);
+    const [requeued, setRequeued] = useState4([]);
     const combo = useCombo();
     const [floats, addFloat] = useFloats();
     const total = deck.length;
@@ -1456,14 +1669,14 @@ p { margin: 0; text-wrap: pretty; }
   }
   function SlideLock({ disabled, onLock, label, done }) {
     const track = useRef2(null);
-    const [x, setX] = useState3(0);
-    const [drag, setDrag] = useState3(null);
+    const [x, setX] = useState4(0);
+    const [drag, setDrag] = useState4(null);
     const max = () => track.current ? track.current.clientWidth - 56 : 220;
     const finish = () => {
       setX(max());
       onLock();
     };
-    useEffect3(() => {
+    useEffect4(() => {
       if (disabled) setX(0);
     }, [disabled]);
     return /* @__PURE__ */ React.createElement(
@@ -1512,11 +1725,17 @@ p { margin: 0; text-wrap: pretty; }
   var TILE_COLORS = ["t-orange", "t-sun", "t-teal", "t-plum"];
   function QuizRound({ w, onDone, combo, addFloat, fast }) {
     const { t, lang, accent, words, answer } = useApp();
-    const right = target(w, lang, accent);
-    const pic = useMemo2(() => !!w.pic && Math.random() < 0.45, [w.id]);
-    const opts = useMemo2(() => shuffle([right].concat(lookalikes(words, w, lang, accent, 3))), [w.id]);
-    const [sel, setSel] = useState3(null);
-    const [locked, setLocked] = useState3(false);
+    const kind = useMemo3(() => {
+      const r = Math.random();
+      return w.pic && r < 0.35 ? "pic" : r < 0.7 ? "fwd" : "rev";
+    }, [w.id]);
+    const pic = kind === "pic";
+    const rev = kind === "rev";
+    const other = lang === "en" ? "es" : "en";
+    const right = rev ? native(w, lang, accent) : target(w, lang, accent);
+    const opts = useMemo3(() => shuffle([right].concat(lookalikes(words, w, rev ? other : lang, accent, 3))), [w.id]);
+    const [sel, setSel] = useState4(null);
+    const [locked, setLocked] = useState4(false);
     const lockRef = useRef2(null);
     const lock = (choice, el) => {
       if (locked) return;
@@ -1543,15 +1762,15 @@ p { margin: 0; text-wrap: pretty; }
       setSel(o);
     };
     const learning = lang === "en" ? t("langEs") : t("langEn");
-    return /* @__PURE__ */ React.createElement("div", { className: "quizbox" }, pic ? /* @__PURE__ */ React.createElement("div", { className: "quiz-q" }, /* @__PURE__ */ React.createElement("span", { className: "quiz-pic" }, w.pic), /* @__PURE__ */ React.createElement("h3", { className: "quiz-title" }, lang === "en" ? t("picQ_en") : t("picQ_es"))) : /* @__PURE__ */ React.createElement("div", { className: "quiz-q" }, /* @__PURE__ */ React.createElement(Flag, { which: lang === "en" ? "es" : "en" }), /* @__PURE__ */ React.createElement("h3", { className: "quiz-title" }, t("quizQ", { lang: learning, w: native(w, lang, accent) }))), !fast && /* @__PURE__ */ React.createElement("span", { className: "hint", style: { color: "var(--orange)" } }, "☝ ", t("lockHint")), /* @__PURE__ */ React.createElement("div", { className: "qtiles" }, opts.map((o, k) => {
+    return /* @__PURE__ */ React.createElement("div", { className: "quizbox" }, pic ? /* @__PURE__ */ React.createElement("div", { className: "quiz-q" }, /* @__PURE__ */ React.createElement("span", { className: "quiz-pic" }, w.pic), /* @__PURE__ */ React.createElement("h3", { className: "quiz-title" }, lang === "en" ? t("picQ_en") : t("picQ_es"))) : rev ? /* @__PURE__ */ React.createElement("div", { className: "quiz-q" }, /* @__PURE__ */ React.createElement(Flag, { which: lang === "en" ? "en" : "es" }), /* @__PURE__ */ React.createElement("h3", { className: "quiz-title" }, t("quizRev", { w: target(w, lang, accent) }))) : /* @__PURE__ */ React.createElement("div", { className: "quiz-q" }, /* @__PURE__ */ React.createElement(Flag, { which: lang === "en" ? "es" : "en" }), /* @__PURE__ */ React.createElement("h3", { className: "quiz-title" }, t("quizQ", { lang: learning, w: native(w, lang, accent) }))), !fast && /* @__PURE__ */ React.createElement("span", { className: "hint", style: { color: "var(--orange)" } }, "☝ ", t("lockHint")), /* @__PURE__ */ React.createElement("div", { className: "qtiles" }, opts.map((o, k) => {
       const state = locked ? o === right ? "ok" : o === sel ? "no" : "dim" : o === sel ? "sel" : "";
       return /* @__PURE__ */ React.createElement("button", { key: o, className: `qtile ${TILE_COLORS[k]} ${state}`, onClick: (e) => tap(o, e) }, /* @__PURE__ */ React.createElement("span", { className: "qbox" }, o === sel || locked && o === right ? "✓" : ""), /* @__PURE__ */ React.createElement("span", null, o));
     })), !fast && /* @__PURE__ */ React.createElement("div", { ref: lockRef }, locked ? /* @__PURE__ */ React.createElement("div", { className: `quiz-res ${sel === right ? "ok" : "no"}` }, sel === right ? t("correct") : t("wrongWas", { w: right })) : /* @__PURE__ */ React.createElement(SlideLock, { disabled: !sel, done: locked, label: t("slideLock"), onLock: () => lock(sel, lockRef.current) })));
   }
   function Quiz() {
     const { t, words, finish, route } = useApp();
-    const deck = useMemo2(() => queue(poolFor(words, route.cat), 8), []);
-    const [i, setI] = useState3(0);
+    const deck = useMemo3(() => queue(poolFor(words, route.cat), 8), []);
+    const [i, setI] = useState4(0);
     const combo = useCombo();
     const [floats, addFloat] = useFloats();
     const done = () => {
@@ -1562,19 +1781,19 @@ p { margin: 0; text-wrap: pretty; }
   }
   function PairsBoard({ list, perRound = 5, onFinish, combo, addFloat, onTick }) {
     const { t, lang, accent, answer } = useApp();
-    const rounds = useMemo2(() => {
+    const rounds = useMemo3(() => {
       const r = [];
       for (let k = 0; k < list.length; k += perRound) r.push(list.slice(k, k + perRound));
       return r;
     }, []);
-    const [ri, setRi] = useState3(0);
+    const [ri, setRi] = useState4(0);
     const cur = rounds[ri] || [];
-    const left = useMemo2(() => shuffle(cur), [ri]);
-    const right = useMemo2(() => shuffle(cur), [ri]);
-    const [sel, setSel] = useState3(null);
-    const [done, setDone] = useState3([]);
-    const [bad, setBad] = useState3(null);
-    const [line, setLine] = useState3(null);
+    const left = useMemo3(() => shuffle(cur), [ri]);
+    const right = useMemo3(() => shuffle(cur), [ri]);
+    const [sel, setSel] = useState4(null);
+    const [done, setDone] = useState4([]);
+    const [bad, setBad] = useState4(null);
+    const [line, setLine] = useState4(null);
     const missed = useRef2([]);
     const board = useRef2(null);
     const dragRef = useRef2(null);
@@ -1683,17 +1902,17 @@ p { margin: 0; text-wrap: pretty; }
   }
   function Pairs() {
     const { t, words, finish, route } = useApp();
-    const list = useMemo2(() => queue(poolFor(words, route.cat), 10), []);
+    const list = useMemo3(() => queue(poolFor(words, route.cat), 10), []);
     const combo = useCombo();
     const [floats, addFloat] = useFloats();
-    const [secs, setSecs] = useState3(0);
-    const [over, setOver] = useState3(false);
-    useEffect3(() => {
+    const [secs, setSecs] = useState4(0);
+    const [over, setOver] = useState4(false);
+    useEffect4(() => {
       if (over) return;
       const id = setTimeout(() => setSecs((s) => s + 1), 1e3);
       return () => clearTimeout(id);
     }, [secs, over]);
-    const [found, setFound] = useState3(0);
+    const [found, setFound] = useState4(0);
     return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(
       GameHeader,
       {
@@ -1718,13 +1937,13 @@ p { margin: 0; text-wrap: pretty; }
   }
   function SpeedSort() {
     const { t, lang, accent, words, answer, finish } = useApp();
-    const deck = useMemo2(() => shuffle(queue(words.filter((w2) => SORT_CATS.includes(w2.cat)), 12)), []);
-    const [idx, setIdx] = useState3(0);
-    const [counts, setCounts] = useState3({ food: 0, travel: 0, home: 0 });
-    const [flash, setFlash] = useState3(null);
-    const [shake, setShake] = useState3(0);
-    const [drag, setDrag] = useState3(null);
-    const [over, setOver] = useState3(null);
+    const deck = useMemo3(() => shuffle(queue(words.filter((w2) => SORT_CATS.includes(w2.cat)), 12)), []);
+    const [idx, setIdx] = useState4(0);
+    const [counts, setCounts] = useState4({ food: 0, travel: 0, home: 0 });
+    const [flash, setFlash] = useState4(null);
+    const [shake, setShake] = useState4(0);
+    const [drag, setDrag] = useState4(null);
+    const [over, setOver] = useState4(null);
     const combo = useCombo();
     const [floats, addFloat] = useFloats();
     const ended = useRef2(false);
@@ -1814,14 +2033,14 @@ p { margin: 0; text-wrap: pretty; }
   }
   function Rescue() {
     const { t, lang, accent, words, finish, reviveWords, go } = useApp();
-    const danger = useMemo2(() => words.filter((w) => w.s < 35).sort((a, b) => a.s - b.s).slice(0, 5), []);
-    const steps = useMemo2(() => {
+    const danger = useMemo3(() => words.filter((w) => w.s < 35).sort((a, b) => a.s - b.s).slice(0, 5), []);
+    const steps = useMemo3(() => {
       const s = danger.map((w) => ({ type: "quiz", w })).concat(shuffle(danger).map((w) => ({ type: "swipe", w })));
       if (danger.length >= 2) s.push({ type: "pairs" });
       return s;
     }, []);
-    const [i, setI] = useState3(0);
-    const [saved, setSaved] = useState3([]);
+    const [i, setI] = useState4(0);
+    const [saved, setSaved] = useState4([]);
     const combo = useCombo();
     const [floats, addFloat] = useFloats();
     const next = (ok, id) => {
@@ -1843,12 +2062,12 @@ p { margin: 0; text-wrap: pretty; }
   }
 
   // src/duel.jsx
-  var { useState: useState4, useEffect: useEffect4, useMemo: useMemo3 } = React;
+  var { useState: useState5, useEffect: useEffect5, useMemo: useMemo4 } = React;
   var AI_RATE = { easy: 0.35, match: 0.55, hard: 0.78 };
   function DuelHub() {
     const { t, go, premium, openPremium } = useApp();
-    const [level, setLevel] = useState4("match");
-    const [pickFriend, setPickFriend] = useState4(false);
+    const [level, setLevel] = useState5("match");
+    const [pickFriend, setPickFriend] = useState5(false);
     const person = (opp) => premium ? go("duel", { mode: "person", opp }) : openPremium();
     return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "topbar" }, /* @__PURE__ */ React.createElement("h2", { style: { fontSize: 26 } }, t("duelTitle"))), /* @__PURE__ */ React.createElement("div", { className: "body", "data-screen-label": "Duel: choose opponent", style: { paddingTop: 0 } }, /* @__PURE__ */ React.createElement("p", { className: "muted sm" }, t("duelSub")), /* @__PURE__ */ React.createElement("div", { className: "duel-mode" }, /* @__PURE__ */ React.createElement("div", { className: "row", style: { gap: 12 } }, /* @__PURE__ */ React.createElement("span", { className: "avatar av-ai" }, "AI"), /* @__PURE__ */ React.createElement("span", { className: "grow" }, /* @__PURE__ */ React.createElement("b", { className: "fred", style: { fontSize: 19 } }, t("vsAi")), /* @__PURE__ */ React.createElement("br", null), /* @__PURE__ */ React.createElement("span", { className: "muted sm" }, t("vsAiD"))), /* @__PURE__ */ React.createElement("span", { className: "badge free" }, "FREE")), /* @__PURE__ */ React.createElement("span", { className: "eyebrow" }, t("aiLevel")), /* @__PURE__ */ React.createElement("div", { className: "seg", style: { background: "var(--sand)" } }, ["easy", "match", "hard"].map((l) => /* @__PURE__ */ React.createElement("button", { key: l, className: level === l ? "on" : "", onClick: () => setLevel(l) }, t(l === "easy" ? "aiEasy" : l === "match" ? "aiMatch" : "aiHard")))), /* @__PURE__ */ React.createElement("button", { className: "btn teal", onClick: () => go("duel", { mode: "ai", level }) }, t("vsAi"), " →")), /* @__PURE__ */ React.createElement("div", { className: `duel-mode ${premium ? "" : "locked"}` }, /* @__PURE__ */ React.createElement("div", { className: "row", style: { gap: 12 } }, /* @__PURE__ */ React.createElement("span", { className: "avatar av-sofia" }, "👤"), /* @__PURE__ */ React.createElement("span", { className: "grow" }, /* @__PURE__ */ React.createElement("b", { className: "fred", style: { fontSize: 19 } }, t("vsPerson")), /* @__PURE__ */ React.createElement("br", null), /* @__PURE__ */ React.createElement("span", { className: "muted sm" }, t("vsPersonD"))), /* @__PURE__ */ React.createElement("span", { className: "badge prem" }, "★ PREMIUM")), !premium && /* @__PURE__ */ React.createElement("p", { className: "tiny", style: { color: "#8a2e08", fontWeight: 800 } }, "🔒 ", t("premiumNeeded")), pickFriend && premium ? /* @__PURE__ */ React.createElement("div", { className: "col", style: { gap: 8 } }, /* @__PURE__ */ React.createElement("span", { className: "eyebrow" }, t("pickFriend")), FRIENDS.map((f, k) => /* @__PURE__ */ React.createElement("button", { key: f, className: "friend-row", onClick: () => person(f) }, /* @__PURE__ */ React.createElement("span", { className: `avatar ${["av-sofia", "av-marco", "av-lucia"][k]}` }, f[0]), /* @__PURE__ */ React.createElement("b", { className: "grow" }, f), /* @__PURE__ */ React.createElement("span", { className: "arrow-r" })))) : /* @__PURE__ */ React.createElement("div", { className: "row", style: { gap: 10 } }, /* @__PURE__ */ React.createElement("button", { className: "btn primary small grow", onClick: () => premium ? setPickFriend(true) : openPremium() }, t("playFriend")), /* @__PURE__ */ React.createElement("button", { className: "btn ghost small grow", onClick: () => person(null) }, t("playRandom"))))), /* @__PURE__ */ React.createElement(TabBar, { active: "duel-hub" }));
   }
@@ -1856,22 +2075,22 @@ p { margin: 0; text-wrap: pretty; }
     const { t, lang, words, go, route, toast } = useApp();
     const mode = route.mode || "ai";
     const level = route.level || "match";
-    const oppName = useMemo3(() => {
+    const oppName = useMemo4(() => {
       if (mode === "ai") return t("aiName", { l: t(level === "easy" ? "aiEasy" : level === "match" ? "aiMatch" : "aiHard") });
       return route.opp || shuffle(RANDOM_PLAYERS)[0];
     }, []);
     const rate = mode === "ai" ? AI_RATE[level] : 0.55;
-    const [phase, setPhase] = useState4("connect");
-    const [count, setCount] = useState4(3);
-    const [left, setLeft] = useState4(60);
-    const [me, setMe] = useState4(0);
-    const [them, setThem] = useState4(0);
-    const [i, setI] = useState4(0);
-    const [n, setN] = useState4(0);
-    const list = useMemo3(() => queue(words).concat(shuffle(words)).concat(shuffle(words)), []);
+    const [phase, setPhase] = useState5("connect");
+    const [count, setCount] = useState5(3);
+    const [left, setLeft] = useState5(60);
+    const [me, setMe] = useState5(0);
+    const [them, setThem] = useState5(0);
+    const [i, setI] = useState5(0);
+    const [n, setN] = useState5(0);
+    const list = useMemo4(() => queue(words).concat(shuffle(words)).concat(shuffle(words)), []);
     const combo = useCombo();
     const [floats, addFloat] = useFloats();
-    useEffect4(() => {
+    useEffect5(() => {
       if (phase === "connect") {
         const id = setTimeout(() => setPhase("ready"), mode === "ai" ? 500 : 1600);
         return () => clearTimeout(id);
@@ -1923,8 +2142,8 @@ p { margin: 0; text-wrap: pretty; }
   }
 
   // src/app.jsx
-  var { useState: useState5, useRef: useRef3, useCallback: useCallback3 } = React;
-  var GAME_ROUTES = ["game-swipe", "game-quiz", "game-pairs", "game-sort", "rescue"];
+  var { useState: useState6, useRef: useRef3, useCallback: useCallback3 } = React;
+  var GAME_ROUTES = ["learn", "game-swipe", "game-quiz", "game-pairs", "game-sort", "rescue"];
   var GUIDE = [
     { h: "Onboarding", items: [
       { label: "Start (pick direction)", r: "welcome" },
@@ -1935,6 +2154,7 @@ p { margin: 0; text-wrap: pretty; }
       { label: "Home", r: "home" },
       { label: "1 · Words by topic", r: "words" },
       { label: "1 · Picture grid (Home)", r: "category", p: { cat: "home" } },
+      { label: "1 · Learn new words (Home)", r: "learn", p: { cat: "home" } },
       { label: "Play hub", r: "games" }
     ] },
     { h: "Games (playable)", items: [
@@ -1956,18 +2176,18 @@ p { margin: 0; text-wrap: pretty; }
   ];
   var freshWords = () => WORDS.map((w) => ({ ...w }));
   function App() {
-    const [lang, setLang] = useState5("en");
-    const [accent, setAccent] = useState5("a");
-    const [route, setRoute] = useState5({ name: "welcome" });
-    const [words, setWords] = useState5(freshWords);
-    const [goal, setGoal] = useState5(12);
-    const [today, setToday] = useState5(7);
-    const [placeLevel, setPlaceLevel] = useState5(1);
-    const [session, setSession] = useState5(null);
-    const [premium, setPremium] = useState5(false);
-    const [prOpen, setPrOpen] = useState5(false);
-    const [toastMsg, setToastMsg] = useState5(null);
-    const [navKey, setNavKey] = useState5(0);
+    const [lang, setLang] = useState6("en");
+    const [accent, setAccent] = useState6("a");
+    const [route, setRoute] = useState6({ name: "welcome" });
+    const [words, setWords] = useState6(freshWords);
+    const [goal, setGoal] = useState6(12);
+    const [today, setToday] = useState6(7);
+    const [placeLevel, setPlaceLevel] = useState6(1);
+    const [session, setSession] = useState6(null);
+    const [premium, setPremium] = useState6(false);
+    const [prOpen, setPrOpen] = useState6(false);
+    const [toastMsg, setToastMsg] = useState6(null);
+    const [navKey, setNavKey] = useState6(0);
     const wordsRef = useRef3(words);
     wordsRef.current = words;
     const toastTimer = useRef3(null);
@@ -2005,6 +2225,9 @@ p { margin: 0; text-wrap: pretty; }
     const reportCombo = useCallback3((c, pts) => {
       setSession((s) => s && { ...s, best: Math.max(s.best, c), points: s.points + pts });
     }, []);
+    const learnWords = useCallback3((results) => {
+      setWords((ws) => ws.map((w) => w.id in results ? { ...w, isNew: false, s: results[w.id] ? 45 : 30 } : w));
+    }, []);
     const reviveWords = useCallback3((ids) => {
       setWords((ws) => ws.map((w) => ids.includes(w.id) ? { ...w, s: Math.max(w.s, 72) } : w));
     }, []);
@@ -2032,7 +2255,7 @@ p { margin: 0; text-wrap: pretty; }
         setWords((ws) => ws.map((w) => ids.includes(w.id) ? { ...w, s: Math.min(100, w.s + 24) } : w));
         setSession(s);
       }
-      if (r === "rescue" && words.filter((w) => w.s < 35).length < 3) {
+      if (r === "rescue" && words.filter((w) => !w.isNew && w.s < 35).length < 3 || r === "learn" && !words.some((w) => w.isNew && w.cat === (p && p.cat))) {
         const f = freshWords();
         wordsRef.current = f;
         setWords(f);
@@ -2054,7 +2277,9 @@ p { margin: 0; text-wrap: pretty; }
       t,
       route,
       go,
-      words,
+      words: words.filter((w) => !w.isNew),
+      allWords: words,
+      learnWords,
       answer,
       reportCombo,
       finish,
@@ -2080,6 +2305,7 @@ p { margin: 0; text-wrap: pretty; }
       words: Words,
       category: Category,
       games: Games,
+      learn: Learn,
       "game-swipe": SwipeCards,
       "game-quiz": Quiz,
       "game-pairs": Pairs,
@@ -2092,7 +2318,7 @@ p { margin: 0; text-wrap: pretty; }
     };
     const Screen = screens[route.name] || Home;
     const isOn = (it) => route.name === it.r && (!it.p || !it.p.cat || it.p.cat === route.cat) && (!it.p || !it.p.mode || it.p.mode === route.mode);
-    return /* @__PURE__ */ React.createElement(AppCtx.Provider, { value: ctx }, /* @__PURE__ */ React.createElement("div", { className: "stage" }, /* @__PURE__ */ React.createElement("aside", { className: "guide" }, /* @__PURE__ */ React.createElement("h1", { className: "fred" }, /* @__PURE__ */ React.createElement("span", { className: "mark", style: { width: 34, height: 34, fontSize: 17 } }, "b"), "brote"), /* @__PURE__ */ React.createElement("p", { className: "lead" }, "Clickable prototype of the EN↔ES vocab app, rebuilt around the 8 kept features. Tap through the phone, or jump to any screen here. Sample of 33 words."), /* @__PURE__ */ React.createElement("div", { className: "col", style: { gap: 6 } }, /* @__PURE__ */ React.createElement("span", { className: "eyebrow" }, "Learner (UI language)"), /* @__PURE__ */ React.createElement("div", { className: "seg" }, /* @__PURE__ */ React.createElement("button", { className: lang === "en" ? "on" : "", onClick: () => setLang("en") }, "English speaker"), /* @__PURE__ */ React.createElement("button", { className: lang === "es" ? "on" : "", onClick: () => setLang("es") }, "Hispanohablante"))), GUIDE.map((g) => /* @__PURE__ */ React.createElement("div", { key: g.h, className: "guide-group" }, /* @__PURE__ */ React.createElement("h4", null, g.h), g.items.map((it) => /* @__PURE__ */ React.createElement("button", { key: it.label, className: `guide-link ${isOn(it) ? "on" : ""}`, onClick: () => jump(it.r, it.p) }, it.label)))), /* @__PURE__ */ React.createElement("div", { className: "row", style: { gap: 12, flexWrap: "wrap" } }, /* @__PURE__ */ React.createElement("button", { className: "link", onClick: reset }, "Reset demo"), /* @__PURE__ */ React.createElement("button", { className: "link", onClick: () => setPremium((p) => !p) }, premium ? "Premium on · turn off" : "Premium off · turn on")), /* @__PURE__ */ React.createElement("p", { className: "note" }, "Numbers match the kept-features list. Mocked: accounts, real opponents, payments, ads, share sheet, AI voices. Pictures are emoji stand-ins for real illustrations. Audio uses the browser’s speech voices when available.")), /* @__PURE__ */ React.createElement("div", { className: "phone" }, /* @__PURE__ */ React.createElement("div", { className: "screen", lang }, /* @__PURE__ */ React.createElement(StatusBar, null), /* @__PURE__ */ React.createElement(Screen, { key: route.name + navKey }), prOpen && /* @__PURE__ */ React.createElement(PremiumSheet, { onClose: () => setPrOpen(false) }), toastMsg && /* @__PURE__ */ React.createElement("div", { className: "toast", key: toastMsg }, toastMsg)))));
+    return /* @__PURE__ */ React.createElement(AppCtx.Provider, { value: ctx }, /* @__PURE__ */ React.createElement("div", { className: "stage" }, /* @__PURE__ */ React.createElement("aside", { className: "guide" }, /* @__PURE__ */ React.createElement("h1", { className: "fred" }, /* @__PURE__ */ React.createElement("span", { className: "mark", style: { width: 34, height: 34, fontSize: 17 } }, "b"), "brote"), /* @__PURE__ */ React.createElement("p", { className: "lead" }, "Clickable prototype of the EN↔ES vocab app, rebuilt around the 8 kept features. Tap through the phone, or jump to any screen here. Sample of 45 words (12 still new, to learn)."), /* @__PURE__ */ React.createElement("div", { className: "col", style: { gap: 6 } }, /* @__PURE__ */ React.createElement("span", { className: "eyebrow" }, "Learner (UI language)"), /* @__PURE__ */ React.createElement("div", { className: "seg" }, /* @__PURE__ */ React.createElement("button", { className: lang === "en" ? "on" : "", onClick: () => setLang("en") }, "English speaker"), /* @__PURE__ */ React.createElement("button", { className: lang === "es" ? "on" : "", onClick: () => setLang("es") }, "Hispanohablante"))), GUIDE.map((g) => /* @__PURE__ */ React.createElement("div", { key: g.h, className: "guide-group" }, /* @__PURE__ */ React.createElement("h4", null, g.h), g.items.map((it) => /* @__PURE__ */ React.createElement("button", { key: it.label, className: `guide-link ${isOn(it) ? "on" : ""}`, onClick: () => jump(it.r, it.p) }, it.label)))), /* @__PURE__ */ React.createElement("div", { className: "row", style: { gap: 12, flexWrap: "wrap" } }, /* @__PURE__ */ React.createElement("button", { className: "link", onClick: reset }, "Reset demo"), /* @__PURE__ */ React.createElement("button", { className: "link", onClick: () => setPremium((p) => !p) }, premium ? "Premium on · turn off" : "Premium off · turn on")), /* @__PURE__ */ React.createElement("p", { className: "note" }, "Numbers match the kept-features list. Mocked: accounts, real opponents, payments, ads, share sheet, AI voices. Pictures are emoji stand-ins for real illustrations. Audio uses the browser’s speech voices when available.")), /* @__PURE__ */ React.createElement("div", { className: "phone" }, /* @__PURE__ */ React.createElement("div", { className: "screen", lang }, /* @__PURE__ */ React.createElement(StatusBar, null), /* @__PURE__ */ React.createElement(Screen, { key: route.name + navKey }), prOpen && /* @__PURE__ */ React.createElement(PremiumSheet, { onClose: () => setPrOpen(false) }), toastMsg && /* @__PURE__ */ React.createElement("div", { className: "toast", key: toastMsg }, toastMsg)))));
   }
   ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App, null));
 })();

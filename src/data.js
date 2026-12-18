@@ -42,7 +42,83 @@ export const WORDS = [
   W('open', 'to open', 'abrir', 'verbs', null, 72, ['abrigar', 'aburrir', 'subir'], ['to own', 'to oppose', 'to opt']),
   W('buy', 'to buy', 'comprar', 'verbs', null, 50, ['comparar', 'compartir', 'comer'], ['to bury', 'to be', 'to try']),
   W('need', 'to need', 'necesitar', 'verbs', null, 36, ['negociar', 'nacer', 'meditar'], ['to feed', 'to read', 'to nod']),
+  // New words: not learned yet. They stay out of the games until finished in a Learn lesson.
+  N('plant', 'plant', 'la planta', 'home', '🪴', ['la plata', 'la planta baja', 'la pluma'], ['plane', 'planet', 'paint']),
+  N('bathtub', 'bathtub', 'la tina', 'home', '🛁', ['la tinta', 'la mina', 'la tía'], ['bath', 'bathrobe', 'tub'], 'la bañera'),
+  N('picture', 'picture', 'el cuadro', 'home', '🖼️', ['el cuarto', 'el cuaderno', 'el cuadrado'], ['pitcher', 'puncture', 'mixture']),
+  N('banana', 'banana', 'el plátano', 'food', '🍌', ['el plato', 'el plano', 'el plántano'], ['bandana', 'cabana', 'bonanza']),
+  N('carrot', 'carrot', 'la zanahoria', 'food', '🥕', ['la zanja', 'la noria', 'la zarzamora'], ['parrot', 'carat', 'cart']),
+  N('grapes', 'grapes', 'las uvas', 'food', '🍇', ['las ubres', 'las olas', 'las avas'], ['grates', 'drapes', 'gapes']),
+  N('bus', 'bus', 'el autobús', 'travel', '🚌', ['el autor', 'el autógrafo', 'el abuso'], ['bush', 'buzz', 'boss']),
+  N('hotel', 'hotel', 'el hotel', 'travel', '🏨', ['el hostal', 'el hotelero', 'el motel'], ['hostel', 'motel', 'total']),
+  N('tent', 'tent', 'la tienda de campaña', 'travel', '⛺', ['la tienda', 'la campana', 'la tiendita'], ['tend', 'tenth', 'rent']),
+  N('run', 'to run', 'correr', 'verbs', null, ['corregir', 'cortar', 'correo'], ['to rub', 'to ruin', 'to rain']),
+  N('read', 'to read', 'leer', 'verbs', null, ['ver', 'llevar', 'leñar'], ['to reach', 'to ride', 'to lead']),
+  N('write', 'to write', 'escribir', 'verbs', null, ['escuchar', 'escupir', 'describir'], ['to wipe', 'to wait', 'to ride']),
 ];
+
+function N(id, en, es, cat, pic, alikeEs, alikeEn, esB) {
+  return { ...W(id, en, es, cat, pic, 0, alikeEs, alikeEn, esB), isNew: true };
+}
+
+// Example sentences: [Spanish, English]. Shown in Learn lessons, in the language being learned with a translation.
+export const EX = {
+  house: ['Mi casa es pequeña.', 'My house is small.'],
+  door: ['Cierra la puerta, por favor.', 'Close the door, please.'],
+  window: ['Abre la ventana.', 'Open the window.'],
+  bed: ['La cama es muy cómoda.', 'The bed is very comfortable.'],
+  chair: ['Siéntate en la silla.', 'Sit on the chair.'],
+  table: ['La comida está en la mesa.', 'The food is on the table.'],
+  sofa: ['El gato duerme en el sofá.', 'The cat sleeps on the sofa.'],
+  clock: ['El reloj está en la pared.', 'The clock is on the wall.'],
+  light: ['Apaga la luz.', 'Turn off the light.'],
+  mirror: ['Me miro en el espejo.', 'I look at myself in the mirror.'],
+  key: ['¿Dónde está la llave?', 'Where is the key?'],
+  apple: ['Como una manzana cada día.', 'I eat an apple every day.'],
+  bread: ['Compro pan en la panadería.', 'I buy bread at the bakery.'],
+  water: ['Quiero un vaso de agua.', 'I want a glass of water.'],
+  cheese: ['Me gusta el queso.', 'I like cheese.'],
+  chicken: ['Hoy cenamos pollo.', 'We are having chicken for dinner today.'],
+  coffee: ['Un café con leche, por favor.', 'A coffee with milk, please.'],
+  egg: ['Desayuno un huevo.', 'I have an egg for breakfast.'],
+  milk: ['La leche está fría.', 'The milk is cold.'],
+  ticket: ['Necesito un boleto de tren.', 'I need a train ticket.'],
+  suitcase: ['Mi maleta es azul.', 'My suitcase is blue.'],
+  passport: ['No olvides el pasaporte.', 'Don’t forget your passport.'],
+  beach: ['Vamos a la playa.', 'Let’s go to the beach.'],
+  train: ['El tren sale a las tres.', 'The train leaves at three.'],
+  plane: ['El avión llega tarde.', 'The plane is arriving late.'],
+  car: ['El carro está en la calle.', 'The car is on the street.'],
+  map: ['¿Tienes un mapa de la ciudad?', 'Do you have a map of the city?'],
+  eat: ['Vamos a comer a las dos.', 'We are going to eat at two.'],
+  sleep: ['Quiero dormir ocho horas.', 'I want to sleep eight hours.'],
+  remember: ['No recuerdo su nombre.', 'I don’t remember his name.'],
+  open: ['¿Puedes abrir la puerta?', 'Can you open the door?'],
+  buy: ['Voy a comprar pan.', 'I am going to buy bread.'],
+  need: ['Necesito ayuda.', 'I need help.'],
+  plant: ['Riego la planta cada semana.', 'I water the plant every week.'],
+  bathtub: ['La tina está llena de agua.', 'The bathtub is full of water.'],
+  picture: ['Hay un cuadro en la sala.', 'There is a picture in the living room.'],
+  banana: ['El plátano está maduro.', 'The banana is ripe.'],
+  carrot: ['Al conejo le gusta la zanahoria.', 'The rabbit likes the carrot.'],
+  grapes: ['Las uvas son verdes.', 'The grapes are green.'],
+  bus: ['Tomo el autobús a las ocho.', 'I take the bus at eight.'],
+  hotel: ['El hotel está cerca de la playa.', 'The hotel is near the beach.'],
+  tent: ['Dormimos en una tienda de campaña.', 'We sleep in a tent.'],
+  run: ['Me gusta correr en el parque.', 'I like to run in the park.'],
+  read: ['Leo un libro cada mes.', 'I read a book every month.'],
+  write: ['Escribe tu nombre aquí.', 'Write your name here.'],
+};
+// [sentence in the language being learned, translation]
+export const exampleOf = (w, lang, accent) => {
+  const e = EX[w.id];
+  if (!e) return null;
+  let es = e[0];
+  if (accent === 'b' && w.id === 'car') es = 'El coche está en la calle.';
+  if (accent === 'b' && w.id === 'ticket') es = 'Necesito un billete de tren.';
+  if (accent === 'b' && w.id === 'bathtub') es = 'La bañera está llena de agua.';
+  return lang === 'en' ? [es, e[1]] : [e[1], es];
+};
 
 export const CATS = ['home', 'food', 'travel', 'verbs'];
 export const SORT_CATS = ['food', 'travel', 'home'];
@@ -71,7 +147,7 @@ export const T = {
     quickStart: 'Pick up where you left off', categories: 'Browse words',
     home: 'Home', words: 'Words', play: 'Play', duel: 'Duel',
     cat_home: 'Home', cat_food: 'Food', cat_travel: 'Travel', cat_verbs: 'Everyday verbs',
-    wordsTitle: 'Words', wordsSub: 'Browse by topic. Tap any word to hear it and see how well you know it.',
+    wordsTitle: 'Words', wordsSub: 'Learn new words by topic, with pictures. Tap any word to hear it and see how well you know it.',
     nWords: '{n} words', searchPh: 'Search in {c}', noResults: 'No words match “{q}”',
     hideTr: 'Hide translations', showTr: 'Show translations', practiseCat: 'Practise these words',
     menuTitle: '{c} options',
@@ -98,7 +174,7 @@ export const T = {
     comeBack: 'Comes back {d}', comeBackSoon: 'Comes back in this session',
     cardOf: '{a} / {b}',
     // quiz
-    quizQ: 'What is the {lang} word for “{w}”?', quizPic: '{q}', picQ_en: '¿Qué es esto?', picQ_es: 'What is this?',
+    quizQ: 'What is the {lang} word for “{w}”?', quizRev: 'What does “{w}” mean?', quizPic: '{q}', picQ_en: '¿Qué es esto?', picQ_es: 'What is this?',
     langEs: 'Spanish', langEn: 'English',
     lockHint: 'Pick an answer, then slide to lock it in', slideLock: 'Slide to lock', locked: 'Locked!',
     correct: 'Correct!', wrongWas: 'It’s {w}', next: 'Next',
@@ -141,6 +217,15 @@ export const T = {
     shareMock: 'Opens the Android share sheet (mock)',
     you: 'You', ai: 'AI', aiName: 'Robo ({l})',
     toastNoAudio: 'No audio voice in this browser.',
+    // learn
+    learnNew: 'Learn {n} new words', learnHint: 'Picture, sound and an example for each, then a quick check', allLearned: 'All words in this topic learned', newTag: 'NEW',
+    nNew: '{n} new', learnTitle: 'Learn: {c}', newOf: 'New word {a} of {b}',
+    gotIt: 'Got it', checkTitle: 'Quick check', whichIs: 'Which one is “{w}”?',
+    learnDoneTitle: 'You learned {n} new words!', learnDoneSub: 'They’re in your review queue now. The games will bring them back before you forget them.',
+    practiseNow: 'Practise them now', backTopic: 'Back to {c}',
+    notLearned: 'Not learned yet', learnIt: 'Learn this topic’s new words',
+    homeLearn: 'Learn new words', homeLearnSub: '{n} new words in {c}', learnBtn: 'Learn',
+    allNew: 'All new words learned. More unlock as you go.',
   },
   es: {
     tagline: 'Aprende las palabras que importan. Sin límites.',
@@ -164,7 +249,7 @@ export const T = {
     quickStart: 'Sigue donde lo dejaste', categories: 'Explorar palabras',
     home: 'Inicio', words: 'Palabras', play: 'Jugar', duel: 'Duelo',
     cat_home: 'Casa', cat_food: 'Comida', cat_travel: 'Viajes', cat_verbs: 'Verbos cotidianos',
-    wordsTitle: 'Palabras', wordsSub: 'Explora por tema. Toca una palabra para oírla y ver cuánto la recuerdas.',
+    wordsTitle: 'Palabras', wordsSub: 'Aprende palabras nuevas por tema, con imágenes. Toca una palabra para oírla y ver cuánto la recuerdas.',
     nWords: '{n} palabras', searchPh: 'Buscar en {c}', noResults: 'Ninguna palabra coincide con “{q}”',
     hideTr: 'Ocultar traducciones', showTr: 'Mostrar traducciones', practiseCat: 'Practicar estas palabras',
     menuTitle: 'Opciones de {c}',
@@ -189,7 +274,7 @@ export const T = {
     knew: 'La sabía', didnt: 'No la sabía',
     comeBack: 'Vuelve {d}', comeBackSoon: 'Vuelve en esta sesión',
     cardOf: '{a} / {b}',
-    quizQ: '¿Cómo se dice “{w}” en {lang}?', quizPic: '{q}', picQ_en: '¿Qué es esto?', picQ_es: 'What is this?',
+    quizQ: '¿Cómo se dice “{w}” en {lang}?', quizRev: '¿Qué significa “{w}”?', quizPic: '{q}', picQ_en: '¿Qué es esto?', picQ_es: 'What is this?',
     langEs: 'español', langEn: 'inglés',
     lockHint: 'Elige una respuesta y desliza para fijarla', slideLock: 'Desliza para fijar', locked: '¡Fijada!',
     correct: '¡Correcto!', wrongWas: 'Es {w}', next: 'Siguiente',
@@ -226,6 +311,14 @@ export const T = {
     shareMock: 'Abre el menú para compartir de Android (simulado)',
     you: 'Tú', ai: 'IA', aiName: 'Robo ({l})',
     toastNoAudio: 'Este navegador no tiene voz.',
+    learnNew: 'Aprender {n} palabras nuevas', learnHint: 'Imagen, sonido y un ejemplo para cada una, y un repaso rápido', allLearned: 'Ya aprendiste todas las palabras de este tema', newTag: 'NUEVA',
+    nNew: '{n} nuevas', learnTitle: 'Aprender: {c}', newOf: 'Palabra nueva {a} de {b}',
+    gotIt: 'Entendido', checkTitle: 'Repaso rápido', whichIs: '¿Cuál es “{w}”?',
+    learnDoneTitle: '¡Aprendiste {n} palabras nuevas!', learnDoneSub: 'Ya están en tu cola de repaso. Los juegos te las traerán antes de que las olvides.',
+    practiseNow: 'Practicarlas ahora', backTopic: 'Volver a {c}',
+    notLearned: 'Aún no aprendida', learnIt: 'Aprender las palabras nuevas del tema',
+    homeLearn: 'Aprender palabras nuevas', homeLearnSub: '{n} palabras nuevas en {c}', learnBtn: 'Aprender',
+    allNew: 'Aprendiste todas las nuevas. Se desbloquean más con el tiempo.',
   },
 };
 

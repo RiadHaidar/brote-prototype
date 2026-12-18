@@ -558,3 +558,24 @@ p { margin: 0; text-wrap: pretty; }
 .av-ai { background: var(--ink); font-size: 13px; }
 .friend-row { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 14px; background: var(--cream); text-align: left; }
 .sw-btns .btn { padding: 0 10px; font-size: 15px; white-space: nowrap; }
+
+/* learn (feature 1's teaching step) */
+.pcard { position: relative; }
+.pcard.isnew { box-shadow: 0 0 0 2px var(--teal) inset, var(--shadow); background: #F6FBF9; }
+.new-tag { position: absolute; top: 6px; right: 6px; font-size: 9px; font-weight: 800; letter-spacing: .06em; padding: 2px 6px; border-radius: 999px; background: var(--teal); color: #fff; }
+.new-count { color: var(--teal); }
+.learn-home { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r); background: var(--teal-soft); text-align: left; width: 100%; }
+.lh-pics { display: flex; font-size: 24px; line-height: 1; flex: none; }
+.lh-pics span { margin-right: -4px; }
+.learn-card { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.learn-pic { height: 140px; display: grid; place-items: center; }
+.learn-nopic { font-family: 'Fredoka'; font-weight: 600; font-size: 22px; color: var(--ink3); background: var(--sand); border-radius: 24px; padding: 30px 24px; }
+.learn-word { font-size: 40px; color: var(--orange); line-height: 1.05; }
+.learn-tr { font-family: 'Fredoka'; font-weight: 600; font-size: 22px; color: var(--teal); }
+.learn-ex { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; background: var(--paper); box-shadow: var(--shadow); width: 100%; text-align: left; font-size: 15px; }
+.check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.check-opt { min-height: 110px; border-radius: 18px; background: var(--paper); box-shadow: 0 4px 0 var(--line), 0 0 0 1.5px var(--line) inset; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 8px; transition: transform .1s, opacity .2s; }
+.check-opt:active { transform: translateY(2px); }
+.check-opt.ok { background: var(--teal-soft); box-shadow: 0 0 0 3px var(--teal) inset; }
+.check-opt.no { background: var(--orange-soft); box-shadow: 0 0 0 3px var(--orange) inset; animation: shake .35s ease; }
+.check-opt.dim { opacity: .45; }

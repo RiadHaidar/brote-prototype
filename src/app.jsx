@@ -1,12 +1,13 @@
 import { WORDS, AppCtx, makeT, target, speak } from './data.js';
 import { StatusBar } from './ui.jsx';
 import { Welcome, Placement, Goal, Home, Words, Category, Games, Summary, AdBreak, PremiumSheet } from './screens.jsx';
+import { Learn } from './learn.jsx';
 import { SwipeCards, Quiz, Pairs, SpeedSort, Rescue } from './games.jsx';
 import { DuelHub, Duel } from './duel.jsx';
 
 const { useState, useRef, useCallback } = React;
 
-const GAME_ROUTES = ['game-swipe', 'game-quiz', 'game-pairs', 'game-sort', 'rescue'];
+const GAME_ROUTES = ['learn', 'game-swipe', 'game-quiz', 'game-pairs', 'game-sort', 'rescue'];
 
 const GUIDE = [
   { h: 'Onboarding', items: [
@@ -18,6 +19,7 @@ const GUIDE = [
     { label: 'Home', r: 'home' },
     { label: '1 · Words by topic', r: 'words' },
     { label: '1 · Picture grid (Home)', r: 'category', p: { cat: 'home' } },
+    { label: '1 · Learn new words (Home)', r: 'learn', p: { cat: 'home' } },
     { label: 'Play hub', r: 'games' },
   ] },
   { h: 'Games (playable)', items: [
@@ -87,6 +89,10 @@ function App() {
   const reportCombo = useCallback((c, pts) => {
     setSession((s) => s && { ...s, best: Math.max(s.best, c), points: s.points + pts });
   }, []);
+  // Finishing a Learn lesson: new words join the review queue (stronger if the quick check went well).
+  const learnWords = useCallback((results) => {
+    setWords((ws) => ws.map((w) => (w.id in results ? { ...w, isNew: false, s: results[w.id] ? 45 : 30 } : w)));
+  }, []);
   const reviveWords = useCallback((ids) => {
     setWords((ws) => ws.map((w) => (ids.includes(w.id) ? { ...w, s: Math.max(w.s, 72) } : w)));
   }, []);
@@ -108,7 +114,7 @@ function App() {
       setWords((ws) => ws.map((w) => (ids.includes(w.id) ? { ...w, s: Math.min(100, w.s + 24) } : w)));
       setSession(s);
     }
-    if (r === 'rescue' && words.filter((w) => w.s < 35).length < 3) {
+    if ((r === 'rescue' && words.filter((w) => !w.isNew && w.s < 35).length < 3) || (r === 'learn' && !words.some((w) => w.isNew && w.cat === (p && p.cat)))) {
       const f = freshWords();
       wordsRef.current = f;
       setWords(f);
@@ -124,13 +130,13 @@ function App() {
   };
 
   const ctx = {
-    lang, setLang, accent, setAccent, t, route, go, words, answer, reportCombo, finish, session,
+    lang, setLang, accent, setAccent, t, route, go, words: words.filter((w) => !w.isNew), allWords: words, learnWords, answer, reportCombo, finish, session,
     goal, setGoal, today, streak: 12, reviveWords, placeLevel, setPlaceLevel,
     premium, setPremium, openPremium: () => setPrOpen(true), toast, speakWord,
   };
   const screens = {
     welcome: Welcome, placement: Placement, goal: Goal, home: Home, words: Words, category: Category, games: Games,
-    'game-swipe': SwipeCards, 'game-quiz': Quiz, 'game-pairs': Pairs, 'game-sort': SpeedSort, rescue: Rescue,
+    learn: Learn, 'game-swipe': SwipeCards, 'game-quiz': Quiz, 'game-pairs': Pairs, 'game-sort': SpeedSort, rescue: Rescue,
     summary: Summary, ad: AdBreak, 'duel-hub': DuelHub, duel: Duel,
   };
   const Screen = screens[route.name] || Home;
@@ -141,7 +147,7 @@ function App() {
       <div className="stage">
         <aside className="guide">
           <h1 className="fred"><span className="mark" style={{ width: 34, height: 34, fontSize: 17 }}>b</span>brote</h1>
-          <p className="lead">Clickable prototype of the EN↔ES vocab app, rebuilt around the 8 kept features. Tap through the phone, or jump to any screen here. Sample of 33 words.</p>
+          <p className="lead">Clickable prototype of the EN↔ES vocab app, rebuilt around the 8 kept features. Tap through the phone, or jump to any screen here. Sample of 45 words (12 still new, to learn).</p>
           <div className="col" style={{ gap: 6 }}>
             <span className="eyebrow">Learner (UI language)</span>
             <div className="seg">
